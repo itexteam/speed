@@ -152,10 +152,10 @@ window.MathJax = {
     flex: 1; min-height: 0; display: flex; padding: 20px 28px; gap: 24px; overflow: hidden;
   }
   .lobby-left {
-    width: 340px; flex-shrink: 0; background: rgba(255, 255, 255, 0.08);
+    width: 345px; flex-shrink: 0; background: rgba(255, 255, 255, 0.08);
     border: 1.5px solid rgba(196, 181, 253, 0.35); border-radius: 20px;
-    padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px;
-    text-align: center;
+    padding: 18px 20px; display: flex; flex-direction: column; align-items: center; gap: 12px;
+    text-align: center; overflow-y: auto;
   }
   .qr-wrapper {
     background: #FFFFFF; padding: 12px; border-radius: 16px;
@@ -163,12 +163,12 @@ window.MathJax = {
   }
   .qr-wrapper img, .qr-wrapper canvas { display: block; }
   .lobby-meta {
-    font-size: 13.5px; color: #E2E8F0; line-height: 1.5; font-weight: 600;
+    font-size: 13.5px; color: #E2E8F0; line-height: 1.48; font-weight: 600;
   }
   .lobby-start-btn {
-    width: 100%; height: 56px; border: none; border-radius: 28px;
+    width: 100%; height: 54px; flex-shrink: 0; border: none; border-radius: 27px;
     background: linear-gradient(135deg, #22C55E, #16A34A);
-    color: #FFF; font-size: 19px; font-weight: 900; cursor: pointer;
+    color: #FFF; font-size: 18.5px; font-weight: 900; cursor: pointer;
     box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4); margin-top: auto;
   }
   .lobby-start-btn:hover { filter: brightness(1.08); }
@@ -197,9 +197,7 @@ window.MathJax = {
   }
 
   /* SCREEN 3: LIVE LEADERBOARD */
-  .accuracy-wrap {
-    padding: 14px 28px 8px; flex-shrink: 0;
-  }
+  .accuracy-wrap { padding: 14px 28px 8px; flex-shrink: 0; }
   .acc-bar-outer {
     max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 12px;
     background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(255,255,255,0.2);
@@ -220,7 +218,7 @@ window.MathJax = {
     padding-right: 10px; font-size: 12px; font-weight: 900; color: #FFF;
   }
   .acc-badge {
-    min-width: 78px; text-align: center; background: #FFFFFF; color: #0F172A;
+    min-width: 84px; text-align: center; background: #FFFFFF; color: #0F172A;
     border-radius: 12px; padding: 4px 10px; font-size: 14px; font-weight: 900;
   }
   .lb-container {
@@ -272,7 +270,7 @@ window.MathJax = {
   }
   .podium-title {
     position: relative; z-index: 2; font-size: 26px; font-weight: 900; color: #FDE047;
-    text-shadow: 0 3px 12px rgba(0,0,0,0.5); margin-bottom: 16px;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.5); margin-bottom: 16px; text-align: center;
   }
   .podium-stage {
     position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: center;
@@ -282,7 +280,7 @@ window.MathJax = {
     flex: 1; max-width: 210px; display: flex; flex-direction: column; align-items: center;
   }
   .podium-av { font-size: 46px; margin-bottom: 4px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
-  .podium-name { font-size: 16px; font-weight: 900; text-align: center; margin-bottom: 2px; }
+  .podium-name { font-size: 16px; font-weight: 900; text-align: center; margin-bottom: 2px; word-break: break-word; }
   .podium-pts { font-size: 14px; font-weight: 800; color: #4ADE80; margin-bottom: 8px; }
   .podium-block {
     width: 100%; border-radius: 14px 14px 0 0; display: flex; flex-direction: column;
@@ -293,9 +291,7 @@ window.MathJax = {
   .podium-block.p2 { height: 92px; background: linear-gradient(180deg, #CBD5E1, #64748B); font-size: 30px; }
   .podium-block.p3 { height: 72px; background: linear-gradient(180deg, #FB923C, #C2410C); font-size: 26px; }
 
-  .matrix-section {
-    flex: 1; padding: 14px 24px 28px;
-  }
+  .matrix-section { flex: 1; padding: 14px 24px 28px; }
   .matrix-card {
     background: rgba(15, 23, 42, 0.78); border: 1.5px solid rgba(167, 139, 250, 0.35);
     border-radius: 18px; padding: 16px; overflow-x: auto;
@@ -381,7 +377,7 @@ window.MathJax = {
   }
 
   /* =====================================================================
-     MATH / TIKZ / BBT RENDERING
+     MATH / TIKZ / BBT / TABULAR RENDERING
      ===================================================================== */
   .center-block { display: flex; justify-content: center; align-items: center; margin: 6px 0; width: 100%; }
   .tikz-svg { height: var(--img-h); max-width: 96%; width: auto; display: block; margin: 0 auto; border-radius: 6px; background: #FFF; border: 1px solid #E2E8F0; padding: 4px; }
@@ -425,9 +421,7 @@ window.MathJax = {
     width: 100%; padding: 13px 16px; border-radius: 12px; border: 2px solid #A78BFA;
     font-size: 17px; font-weight: 800; text-align: center; outline: none;
   }
-  .avatar-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
-  }
+  .avatar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .av-btn {
     height: 48px; border-radius: 12px; border: 2px solid transparent;
     background: rgba(255,255,255,0.12); font-size: 26px; cursor: pointer;
@@ -438,6 +432,7 @@ window.MathJax = {
     background: linear-gradient(135deg, #22C55E, #16A34A); color: #FFF;
     font-size: 18px; font-weight: 900; cursor: pointer;
   }
+  .p-btn-main:disabled { opacity: 0.72; cursor: wait; }
 
   /* Phone Playing Screen */
   .p-play-wrap {
@@ -453,9 +448,7 @@ window.MathJax = {
     background: #FFF; color: #4C1D95; padding: 3px 12px; border-radius: 999px; font-size: 16px; font-weight: 900;
   }
   .p-timer.urgent { background: #FEE2E2; color: #DC2626; }
-  .p-power-row {
-    display: flex; gap: 10px;
-  }
+  .p-power-row { display: flex; gap: 10px; }
   .p-pw-btn {
     flex: 1; height: 40px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.35);
     background: rgba(255,255,255,0.12); color: #FFF; font-weight: 800; font-size: 13.5px;
@@ -469,14 +462,15 @@ window.MathJax = {
     flex: 1; min-height: 110px; overflow-y: auto; background: #FFFFFF; color: #0F172A;
     border-radius: 16px; padding: 12px 14px; font-size: 16px; font-weight: 600; line-height: 1.45;
   }
-  .p-opts-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex-shrink: 0;
-  }
+  #pQBox .tikz-svg { max-height: 150px; height: auto; }
+  #pQBox .bbt-table { width: 100%; font-size: 13px; }
+  .p-opts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex-shrink: 0; }
   .p-opt-btn {
     min-height: 62px; max-height: 120px; overflow-y: auto; border-radius: 14px; border: 2px solid rgba(255,255,255,0.4);
     color: #FFF; font-size: 15px; font-weight: 700; padding: 8px 10px; cursor: pointer;
     display: flex; align-items: center; gap: 8px; text-align: left;
   }
+  .p-opt-txt { flex: 1; min-width: 0; overflow-x: auto; }
   .p-opt-btn.c0 { background: #2563EB; }
   .p-opt-btn.c1 { background: #0D9488; }
   .p-opt-btn.c2 { background: #D97706; }
@@ -499,9 +493,10 @@ window.MathJax = {
     display: none; align-items: center; justify-content: center; padding: 24px; z-index: 99;
   }
   .err-card {
-    background: #FFF; color: #0F172A; border-radius: 20px; padding: 24px; max-width: 360px; text-align: center;
+    background: #FFF; color: #0F172A; border-radius: 20px; padding: 24px; max-width: 360px; width: 100%; text-align: center;
   }
-  .err-card h2 { margin: 0 0 10px; color: #DC2626; }
+  .err-card h2 { margin: 0 0 10px; color: #DC2626; font-size: 20px; }
+  .err-card p { margin: 0; }
 </style>
 </head>
 <body>
@@ -578,6 +573,8 @@ window.MathJax = {
         <div style="font-size:18px; font-weight:900; color:#FDE047;">📱 QUÉT MÃ QR ĐỂ THAM GIA</div>
         <div id="lobbyQrBox" class="qr-wrapper"></div>
         <div id="lobbyInfoText" class="lobby-meta"></div>
+        <div id="lobbyPeerStatus" class="lobby-meta" style="color:#FDE047;">🟡 Đang kết nối máy chủ PeerJS...</div>
+        <button id="btnReconnectPeer" class="bar-btn hidden" style="width:100%; justify-content:center;">🔄 Kết nối lại phòng</button>
         <div id="lobbyFileWarn" class="lobby-meta hidden" style="color:#FCA5A5;">
           ⚠️ Đang chạy file:// cục bộ. Hãy đưa lên GitHub Pages để HS quét mã QR!
         </div>
@@ -609,8 +606,8 @@ window.MathJax = {
     <div class="accuracy-wrap">
       <div class="acc-bar-outer">
         <div class="acc-track">
-          <div id="accCorrectBar" class="acc-correct" style="width:0%">0</div>
-          <div id="accWrongBar" class="acc-wrong" style="width:0%">0</div>
+          <div id="accCorrectBar" class="acc-correct" style="width:0%"></div>
+          <div id="accWrongBar" class="acc-wrong" style="width:0%"></div>
         </div>
         <div id="accPctBadge" class="acc-badge">0% đúng</div>
       </div>
@@ -756,11 +753,25 @@ window.MathJax = {
     <div class="err-card">
       <h2 id="errTitle">Thông báo</h2>
       <p id="errMsg" style="font-weight:600; color:#334155; line-height:1.5;"></p>
+      <button id="errRetryBtn" class="p-btn-main" style="margin-top:14px; height:44px; font-size:15px;">🔄 Thử kết nối lại</button>
     </div>
   </div>
 </div>
 
 <script>
+/* ============================================================================
+   0. PEERJS CONFIG (STUN SERVERS FOR CROSS-NETWORK WEBRTC)
+   ============================================================================ */
+const PEER_CONFIG = {
+  config: {
+    iceServers: [
+      { urls: 'stun:stun.l.google.com:19302' },
+      { urls: 'stun:stun1.l.google.com:19302' },
+      { urls: 'stun:stun.cloudflare.com:3478' }
+    ]
+  }
+};
+
 /* ============================================================================
    1. MUSIC & SOUND ENGINE (WEB AUDIO API - NO EXTERNAL MP3 NEEDED)
    ============================================================================ */
@@ -797,7 +808,7 @@ class AudioEngine {
     osc.stop(ctx.currentTime + dur + 0.02);
   }
   startBgm(mode) {
-    this.stopBgm();
+    this.stopBgm(false);
     this.mode = mode;
     this.step = 0;
     if (!this.enabled) return;
@@ -823,12 +834,13 @@ class AudioEngine {
       }, 195);
     }
   }
-  stopBgm() {
+  stopBgm(clearMode = true) {
     if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
+    if (clearMode) this.mode = null;
   }
   toggle() {
     this.enabled = !this.enabled;
-    if (!this.enabled) this.stopBgm();
+    if (!this.enabled) this.stopBgm(false);
     else if (this.mode) this.startBgm(this.mode);
     return this.enabled;
   }
@@ -842,7 +854,7 @@ class AudioEngine {
 }
 
 /* ============================================================================
-   2. LATEX / iTeX PARSER + TKZ-TAB & TIKZ RENDERER (FROM z2.txt)
+   2. LATEX / iTeX PARSER + TKZ-TAB & TIKZ RENDERER
    ============================================================================ */
 function extractBraceGroup(text, startPos) {
   let i = startPos, n = text.length;
@@ -996,6 +1008,11 @@ function renderSimpleTikzPlotSvg(tikzCode) {
   if (clipM) {
     const [x1, y1, x2, y2] = clipM.slice(1, 5).map(Number);
     xmin = Math.min(x1, x2); xmax = Math.max(x1, x2); ymin = Math.min(y1, y2); ymax = Math.max(y1, y2);
+  } else {
+    const axX = /\\draw\[[^\]]*->[^\]]*\]\s*\(\s*([+-]?\d*\.?\d+)\s*,\s*0\s*\)\s*--\s*\(\s*([+-]?\d*\.?\d+)\s*,\s*0\s*\)/.exec(tikzCode);
+    const axY = /\\draw\[[^\]]*->[^\]]*\]\s*\(\s*0\s*,\s*([+-]?\d*\.?\d+)\s*\)\s*--\s*\(\s*0\s*,\s*([+-]?\d*\.?\d+)\s*\)/.exec(tikzCode);
+    if (axX) { const a = [Number(axX[1]), Number(axX[2])].sort((u, v) => u - v); xmin = a[0]; xmax = a[1]; }
+    if (axY) { const a = [Number(axY[1]), Number(axY[2])].sort((u, v) => u - v); ymin = a[0]; ymax = a[1]; }
   }
   const W = 260.0, H = 190.0, pad = 16.0;
   const spanX = Math.max(0.5, xmax - xmin), spanY = Math.max(0.5, ymax - ymin);
@@ -1101,7 +1118,32 @@ function latexToHtmlBody(text) {
   text = text.replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, (match) => {
     const tok = `@@TIKZ_${phCount++}@@`; placeholders[tok] = renderTikzBlock(match); return tok;
   });
-  text = escapeHtmlMathSafe(text).replace(/\\begin\{center\}/g, '<div class="center-block">').replace(/\\end\{center\}/g, '</div>').replace(/\\\\/g, '<br>');
+
+  // Tabular support
+  let outTab = '', pos = 0;
+  const tabRe = /\\begin\{tabular\}/g;
+  let tm;
+  while ((tm = tabRe.exec(text)) !== null) {
+    if (tm.index < pos) continue;
+    outTab += text.slice(pos, tm.index);
+    const [, afterSpec] = extractBraceGroup(text, tm.index + tm[0].length);
+    const endM = /\\end\{tabular\}/.exec(text.slice(afterSpec));
+    if (!endM) { outTab += text.slice(tm.index); pos = text.length; break; }
+    const body = text.slice(afterSpec, afterSpec + endM.index).replace(/\\hline/g, '');
+    const rows = body.split('\\\\').map(r => r.trim()).filter(Boolean);
+    const htmlRows = rows.map(r => '<tr>' + r.split('&').map(c => `<td>${escapeHtmlMathSafe(c.trim())}</td>`).join('') + '</tr>').join('');
+    const tok = `@@TAB_${phCount++}@@`;
+    placeholders[tok] = `<div class="center-block"><table class="math-table">${htmlRows}</table></div>`;
+    outTab += tok;
+    pos = afterSpec + endM.index + endM[0].length;
+    tabRe.lastIndex = pos;
+  }
+  text = outTab + text.slice(pos);
+
+  text = escapeHtmlMathSafe(text)
+    .replace(/\\begin\{center\}/g, '<div class="center-block">')
+    .replace(/\\end\{center\}/g, '</div>')
+    .replace(/\\\\/g, '<br>');
   for (const [tok, val] of Object.entries(placeholders)) text = text.split(tok).join(val);
   return text;
 }
@@ -1225,17 +1267,71 @@ function startHostMode() {
 
   let questions = [];
   let config = { timePerQ: 25, basePts: 100, x2Count: 2, starCount: 1, starBonus: 200, speedBonus: true, shuffleQ: false };
-  let roomId = Math.random().toString(36).slice(2, 8).toUpperCase();
+  let roomId = Math.random().toString(36).slice(2, 8).toLowerCase();
   let sessionId = Math.random().toString(16).slice(2, 10);
   let phase = 'setup'; // 'setup' | 'lobby' | 'playing' | 'summary'
-  let players = new Map(); // deviceId -> { id, name, avatar, conn, score, totalTime, streak, finished, answers: { [origQIdx]: { ok, power, pts, time } } }
+  let players = new Map(); // deviceId -> { id, name, avatar, conn, score, totalTime, streak, finished, answers }
   let peer = null;
+  let peerReady = false;
+  let idRetries = 0;
   let revFontScale = 100, revImgScale = 100;
 
-  function initPeer() {
-    if (typeof Peer === 'undefined') return;
-    peer = new Peer(`itexspeed-${roomId}`);
-    peer.on('connection', (conn) => {
+  function setPeerStatus(text, color, showRetry = false) {
+    const el = document.getElementById('lobbyPeerStatus');
+    if (el) { el.textContent = text; el.style.color = color; }
+    const btn = document.getElementById('btnReconnectPeer');
+    if (btn) btn.classList.toggle('hidden', !showRetry);
+  }
+
+  function renderLobbyQr() {
+    document.getElementById('lobbyRoomCode').textContent = `MÃ PHÒNG: ${roomId.toUpperCase()}`;
+    document.getElementById('arenaRoomCode').textContent = `MÃ PHÒNG: ${roomId.toUpperCase()}`;
+    const base = location.protocol === 'file:'
+      ? 'https://YOUR_USERNAME.github.io/YOUR_REPO/index.html'
+      : `${location.origin}${location.pathname}`;
+    const joinUrl = `${base}?role=phone&room=${roomId}&s=${sessionId}`;
+    const qrBox = document.getElementById('lobbyQrBox');
+    qrBox.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrBox, { text: joinUrl, width: 220, height: 220, colorDark: '#1E1B4B', colorLight: '#FFFFFF' });
+    } else {
+      qrBox.textContent = 'Không tải được QR';
+    }
+  }
+
+  function initPeer(forceNew = false) {
+    if (typeof Peer === 'undefined') {
+      setPeerStatus('🔴 Không tải được PeerJS (kiểm tra mạng hoặc trình chặn QC)', '#FCA5A5', true);
+      return;
+    }
+    if (forceNew && peer) {
+      try { peer.destroy(); } catch (e) {}
+      peer = null;
+    }
+    if (peer && !peer.destroyed) {
+      if (peer.disconnected) {
+        setPeerStatus('🟡 Đang kết nối lại máy chủ...', '#FDE047', false);
+        try { peer.reconnect(); } catch (e) {}
+      } else if (peer.open) {
+        peerReady = true;
+        setPeerStatus('🟢 Phòng đã sẵn sàng nhận học sinh!', '#4ADE80', false);
+      }
+      return;
+    }
+    peerReady = false;
+    setPeerStatus('🟡 Đang đăng ký phòng trên máy chủ PeerJS...', '#FDE047', false);
+    const currentPeer = new Peer(`itexspeed-${roomId}`, PEER_CONFIG);
+    peer = currentPeer;
+
+    currentPeer.on('open', () => {
+      if (peer !== currentPeer) return;
+      idRetries = 0;
+      peerReady = true;
+      setPeerStatus('🟢 Phòng đã sẵn sàng nhận học sinh!', '#4ADE80', false);
+      if (phase === 'lobby') renderLobbyQr();
+    });
+
+    currentPeer.on('connection', (conn) => {
       conn.on('data', (msg) => handleStudentMsg(conn, msg));
       conn.on('close', () => {
         for (const p of players.values()) {
@@ -1243,8 +1339,37 @@ function startHostMode() {
         }
       });
     });
+
+    currentPeer.on('disconnected', () => {
+      if (peer !== currentPeer) return;
+      peerReady = false;
+      setPeerStatus('🟡 Mất kết nối tạm thời với PeerJS, đang nối lại...', '#FDE047', true);
+      setTimeout(() => {
+        if (peer === currentPeer && !currentPeer.destroyed && currentPeer.disconnected) {
+          try { currentPeer.reconnect(); } catch (e) {}
+        }
+      }, 1500);
+    });
+
+    currentPeer.on('error', (err) => {
+      if (peer !== currentPeer) return;
+      peerReady = false;
+      if (err && err.type === 'unavailable-id' && idRetries < 3) {
+        idRetries++;
+        roomId = Math.random().toString(36).slice(2, 8).toLowerCase();
+        initPeer(true);
+        return;
+      }
+      setPeerStatus(`🔴 Lỗi PeerJS (${err && err.type ? err.type : 'unknown'}). Bấm kết nối lại!`, '#FCA5A5', true);
+    });
   }
-  initPeer();
+
+  document.getElementById('btnReconnectPeer').onclick = () => {
+    idRetries = 0;
+    initPeer(true);
+  };
+
+  initPeer(false);
 
   function handleStudentMsg(conn, msg) {
     if (!msg || typeof msg !== 'object') return;
@@ -1327,6 +1452,9 @@ function startHostMode() {
       speedBonus: document.getElementById('chkSpeedBonus').checked,
       shuffleQ: document.getElementById('chkShuffleQ').checked
     };
+    for (const p of players.values()) {
+      if (p.conn) { try { p.conn.close(); } catch (e) {} }
+    }
     sessionId = Math.random().toString(16).slice(2, 10);
     players.clear();
     phase = 'lobby';
@@ -1335,19 +1463,12 @@ function startHostMode() {
 
   function openLobby() {
     showHostScreen('lobbyPage');
-    document.getElementById('lobbyRoomCode').textContent = `MÃ PHÒNG: ${roomId}`;
-    document.getElementById('arenaRoomCode').textContent = `MÃ PHÒNG: ${roomId}`;
-    const base = location.protocol === 'file:' ? 'https://YOUR_USERNAME.github.io/YOUR_REPO/index.html' : `${location.origin}${location.pathname}`;
-    const joinUrl = `${base}?role=phone&room=${roomId}&s=${sessionId}`;
-    const qrBox = document.getElementById('lobbyQrBox');
-    qrBox.innerHTML = '';
-    if (typeof QRCode !== 'undefined') {
-      new QRCode(qrBox, { text: joinUrl, width: 220, height: 220, colorDark: '#1E1B4B', colorLight: '#FFFFFF' });
-    }
+    renderLobbyQr();
     document.getElementById('lobbyFileWarn').classList.toggle('hidden', location.protocol !== 'file:');
     document.getElementById('lobbyInfoText').innerHTML =
       `📋 <b>${questions.length} câu</b> • ⏱ <b>${config.timePerQ}s/câu</b> • 🎯 <b>${config.basePts}đ/câu</b><br>⚡ x2: <b>${config.x2Count} lượt</b> • ⭐ Ngôi sao: <b>${config.starCount} lượt (+${config.starBonus}đ)</b>`;
     renderLobbyPlayers();
+    initPeer(false);
     audio.startBgm('lobby');
     syncMusicButtons();
   }
@@ -1368,7 +1489,7 @@ function startHostMode() {
   document.getElementById('btnLobbyMusic').onclick = () => { audio.toggle(); syncMusicButtons(); };
   document.getElementById('btnArenaMusic').onclick = () => { audio.toggle(); syncMusicButtons(); };
   document.getElementById('btnLobbyBack').onclick = () => {
-    phase = 'setup'; audio.stopBgm(); showHostScreen('setupPage');
+    phase = 'setup'; audio.stopBgm(true); showHostScreen('setupPage');
   };
 
   // ---- Start Match ----
@@ -1457,7 +1578,7 @@ function startHostMode() {
   // ---- Summary, Podium & Matrix ----
   function showSummaryScreen() {
     phase = 'summary';
-    audio.stopBgm();
+    audio.stopBgm(true);
     audio.playFanfare();
     for (const p of players.values()) {
       if (p.conn && p.conn.open) { try { p.conn.send({ type: 'end_game' }); } catch (e) {} }
@@ -1562,11 +1683,11 @@ function startHostMode() {
     const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'KetQua_iTeX_Speed');
-    XLSX.writeFile(wb, `iTeX_Speed_${roomId}.xlsx`);
+    XLSX.writeFile(wb, `iTeX_Speed_${roomId.toUpperCase()}.xlsx`);
   };
 
   document.getElementById('btnExitGame').onclick = () => {
-    phase = 'setup'; fw.stop(); audio.stopBgm(); showHostScreen('setupPage');
+    phase = 'setup'; fw.stop(); audio.stopBgm(true); showHostScreen('setupPage');
   };
 
   showHostScreen('setupPage');
@@ -1577,21 +1698,46 @@ function startHostMode() {
    ============================================================================ */
 function startPhoneMode(params) {
   document.getElementById('phoneApp').classList.remove('hidden');
-  const room = (params.get('room') || '').toUpperCase();
+  const room = (params.get('room') || '').trim().toLowerCase();
   const session = params.get('s') || '';
   const audio = new AudioEngine();
 
   let devId = localStorage.getItem('itex_speed_dev_id');
-  if (!devId) { devId = 'st_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('itex_speed_dev_id', devId); }
+  if (!devId) {
+    devId = 'st_' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+    localStorage.setItem('itex_speed_dev_id', devId);
+  }
 
   const lockKey = `itex_speed_played_${room}_${session}`;
-  function showErr(title, msg) {
+  let activePeer = null;
+  let connectTimeout = null;
+  let joined = false;
+  let errored = false;
+  let qTimer = null;
+
+  function showErr(title, msg, canRetry = true) {
+    errored = true;
+    clearTimeout(connectTimeout);
+    clearInterval(qTimer);
     document.getElementById('errTitle').textContent = title;
     document.getElementById('errMsg').textContent = msg;
+    document.getElementById('errRetryBtn').classList.toggle('hidden', !canRetry);
     document.getElementById('errOverlay').style.display = 'flex';
   }
+
+  document.getElementById('errRetryBtn').onclick = () => {
+    document.getElementById('errOverlay').style.display = 'none';
+    if (!joined && activePeer) {
+      try { activePeer.destroy(); } catch (e) {}
+      activePeer = null;
+    }
+    const btn = document.getElementById('pBtnJoin');
+    btn.disabled = false;
+    btn.textContent = '🚀 THAM GIA NGAY';
+  };
+
   if (localStorage.getItem(lockKey) === '1') {
-    showErr('Không thể vào lại', 'Bạn đã tham gia hoặc thoát khỏi phòng chơi này rồi! Mỗi học sinh chỉ được chơi 1 lần.');
+    showErr('Không thể vào lại', 'Bạn đã tham gia hoặc thoát khỏi phòng chơi này rồi! Mỗi học sinh chỉ được chơi 1 lần.', false);
     return;
   }
 
@@ -1608,7 +1754,7 @@ function startPhoneMode(params) {
   let conn = null, cfg = null, qList = [], curIdx = 0;
   let score = 0, totalTime = 0, correctCnt = 0;
   let x2Left = 0, starLeft = 0, activePower = null;
-  let qTimer = null, qTimeLeft = 0, qStartTs = 0, answered = false;
+  let qTimeLeft = 0, qStartTs = 0, answered = false;
 
   function showPScreen(id) {
     ['pJoinScreen', 'pWaitScreen', 'pPlayScreen', 'pDoneScreen'].forEach(s => {
@@ -1619,17 +1765,52 @@ function startPhoneMode(params) {
   document.getElementById('pBtnJoin').onclick = () => {
     const name = document.getElementById('pNameInput').value.trim();
     if (!name) { document.getElementById('pNameInput').focus(); return; }
-    document.getElementById('pBtnJoin').disabled = true;
-    document.getElementById('pBtnJoin').textContent = '⏳ Đang kết nối...';
-    const peer = new Peer();
-    peer.on('open', () => {
-      conn = peer.connect(`itexspeed-${room}`, { reliable: true });
+    if (!room) {
+      showErr('Thiếu mã phòng', 'Đường dẫn QR không hợp lệ. Hãy quét lại mã QR từ màn hình giáo viên.', false);
+      return;
+    }
+    if (typeof Peer === 'undefined') {
+      showErr('Lỗi thư viện', 'Không tải được PeerJS. Hãy kiểm tra mạng hoặc tắt chặn quảng cáo.');
+      return;
+    }
+
+    errored = false;
+    joined = false;
+    if (activePeer) { try { activePeer.destroy(); } catch (e) {} activePeer = null; }
+    clearTimeout(connectTimeout);
+
+    const btn = document.getElementById('pBtnJoin');
+    btn.disabled = true;
+    btn.textContent = '⏳ Đang kết nối...';
+
+    const currentPeer = new Peer(PEER_CONFIG);
+    activePeer = currentPeer;
+
+    connectTimeout = setTimeout(() => {
+      if (activePeer === currentPeer && !joined) {
+        try { currentPeer.destroy(); } catch (e) {}
+        activePeer = null;
+        showErr(
+          'Hết thời gian kết nối',
+          'Không kết nối được tới máy giáo viên sau 15 giây. Hãy kiểm tra: (1) Máy giáo viên đã hiện chấm xanh "Phòng đã sẵn sàng", (2) Mở link bằng Chrome/Safari (không dùng Zalo), (3) Thử đổi giữa Wi-Fi và 4G.'
+        );
+      }
+    }, 15000);
+
+    currentPeer.on('open', () => {
+      if (activePeer !== currentPeer) return;
+      conn = currentPeer.connect(`itexspeed-${room}`, { reliable: true });
       conn.on('open', () => {
+        if (activePeer !== currentPeer) return;
         conn.send({ type: 'join', deviceId: devId, name, avatar: selectedAv, session });
       });
       conn.on('data', (msg) => {
-        if (msg.type === 'reject') { showErr('Từ chối tham gia', msg.reason); }
-        else if (msg.type === 'joined') {
+        if (activePeer !== currentPeer) return;
+        if (msg.type === 'reject') {
+          showErr('Từ chối tham gia', msg.reason, false);
+        } else if (msg.type === 'joined') {
+          joined = true;
+          clearTimeout(connectTimeout);
           localStorage.setItem(lockKey, '1');
           document.getElementById('pWaitAv').textContent = selectedAv;
           document.getElementById('pWaitName').textContent = name;
@@ -1650,12 +1831,27 @@ function startPhoneMode(params) {
           finishStudentGame();
         }
       });
+      conn.on('error', (err) => {
+        if (activePeer !== currentPeer || errored) return;
+        showErr('Lỗi kết nối', `Kênh dữ liệu gặp lỗi (${err && err.type ? err.type : 'conn-error'}). Thử đổi giữa Wi-Fi và 4G.`, !joined);
+      });
       conn.on('close', () => {
-        if (!document.getElementById('pDoneScreen').classList.contains('hidden')) return;
-        showErr('Mất kết nối', 'Đã ngắt kết nối với phòng chơi của giáo viên.');
+        if (activePeer !== currentPeer || errored || !document.getElementById('pDoneScreen').classList.contains('hidden')) return;
+        showErr('Mất kết nối', 'Đã ngắt kết nối với phòng chơi của giáo viên.', !joined);
       });
     });
-    peer.on('error', () => showErr('Lỗi kết nối', 'Không tìm thấy phòng chơi. Hãy kiểm tra lại mạng!'));
+
+    currentPeer.on('error', (err) => {
+      if (activePeer !== currentPeer || errored) return;
+      const t = err && err.type ? err.type : 'unknown';
+      if (t === 'peer-unavailable') {
+        showErr('Không tìm thấy phòng chơi', `Không thấy phòng ${room.toUpperCase()} trên máy chủ PeerJS. Máy giáo viên có thể chưa hiện "Phòng đã sẵn sàng", đã tải lại trang (F5) hoặc rớt mạng.`, !joined);
+      } else if (['network', 'socket-error', 'socket-closed', 'server-error'].includes(t)) {
+        showErr('Lỗi mạng PeerJS', `Không kết nối được máy chủ PeerJS (mã lỗi: ${t}). Thử chuyển giữa Wi-Fi và 4G/5G.`, !joined);
+      } else {
+        showErr('Lỗi kết nối', `Không thể kết nối (mã lỗi: ${t}). Hãy mở link bằng Chrome/Safari và thử lại.`, !joined);
+      }
+    });
   };
 
   function updatePowerBtns() {
