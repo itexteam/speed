@@ -1,0 +1,1774 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>iTeX Speed - Đấu Trường Trắc Nghiệm Toán Học</title>
+
+<!-- MathJax 3 -->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+  svg: { fontCache: 'global' },
+  startup: { typeset: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<!-- SheetJS (Excel .xlsx) -->
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<!-- QRCode.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<!-- PeerJS -->
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+
+<style>
+  :root {
+    --sol-font-size: 20px;
+    --sol-img-scale: 1.0;
+    --sol-img-h: 168px;
+    --img-scale: 1.0;
+    --img-h: 160px;
+    --font-size: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+    color: #0F172A; background: #0F172A; overflow: hidden;
+  }
+  button { font-family: inherit; }
+  .hidden { display: none !important; }
+
+  /* =====================================================================
+     SCREEN 1: SETUP PAGE
+     ===================================================================== */
+  #setupPage {
+    width: 100%; height: 100vh; background: #F1F5F9;
+    display: flex; flex-direction: column; padding: 18px 28px; gap: 12px; overflow-y: auto;
+  }
+  .setup-header {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+  .setup-title {
+    font-size: 23px; font-weight: 900; color: #4C1D95; margin: 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .badge-brand {
+    background: linear-gradient(135deg, #7C3AED, #EC4899); color: #FFF;
+    padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 800;
+  }
+  .setup-card {
+    background: #FFFFFF; border-radius: 14px; border: 1.5px solid #CBD5E1;
+    padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  }
+  .setup-card.power-card { border-color: #C4B5FD; background: #FAF5FF; }
+  .setup-label { font-weight: 700; color: #334155; font-size: 13.5px; white-space: nowrap; }
+  .setup-input {
+    background: #F8FAFC; border: 1.5px solid #CBD5E1; border-radius: 8px;
+    padding: 6px 10px; font-size: 14px; font-weight: 700; color: #0F172A; outline: none;
+  }
+  .setup-input:focus { border-color: #7C3AED; background: #FFF; }
+  .setup-input.num-in { width: 76px; text-align: center; }
+  .setup-suffix { font-size: 13px; font-weight: 600; color: #475569; margin-left: -8px; }
+  .chk-wrap {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-weight: 700; font-size: 13.5px; color: #4C1D95; cursor: pointer; user-select: none;
+  }
+  .chk-wrap input { width: 16px; height: 16px; accent-color: #7C3AED; cursor: pointer; }
+
+  .btn-primary-sm {
+    background: #6D28D9; color: #FFF; font-weight: 700; font-size: 13px;
+    border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+  }
+  .btn-primary-sm:hover { background: #5B21B6; }
+  .btn-outline-sm {
+    background: #F5F3FF; color: #6D28D9; font-weight: 700; font-size: 13px;
+    border: 1.5px solid #A78BFA; border-radius: 8px; padding: 7px 12px; cursor: pointer;
+  }
+  .btn-outline-sm:hover { background: #EDE9FE; }
+  .btn-gray-sm {
+    background: #F1F5F9; color: #334155; font-weight: 700; font-size: 13px;
+    border: 1px solid #CBD5E1; border-radius: 8px; padding: 7px 12px; cursor: pointer;
+  }
+
+  #latexEditor {
+    flex: 1; min-height: 220px; width: 100%; background: #FFFFFF;
+    border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 12px 14px;
+    font-family: 'Consolas', 'Courier New', monospace; font-size: 14px; line-height: 1.45;
+    color: #0F172A; resize: none; outline: none;
+  }
+  #latexEditor:focus { border-color: #7C3AED; }
+  .setup-footer {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  #lblQCount { font-size: 15px; font-weight: 700; color: #475569; }
+  #btnCreateGame {
+    min-width: 240px; height: 50px; border: none; border-radius: 25px;
+    background: linear-gradient(135deg, #7C3AED 0%, #DB2777 100%);
+    color: #FFF; font-size: 17px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 5px 16px rgba(124, 58, 237, 0.35); transition: transform 0.1s;
+  }
+  #btnCreateGame:hover { filter: brightness(1.06); }
+  #btnCreateGame:active { transform: scale(0.97); }
+
+  /* =====================================================================
+     DARK ARENA THEME (LOBBY, LIVE LEADERBOARD, SUMMARY)
+     ===================================================================== */
+  .dark-screen {
+    width: 100%; height: 100vh;
+    background: radial-gradient(circle at 20% 10%, #3B0764 0%, #1E1B4B 48%, #0F172A 100%);
+    color: #FFFFFF; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .top-bar {
+    height: 62px; flex-shrink: 0; background: rgba(15, 23, 42, 0.72);
+    border-bottom: 1.5px solid rgba(167, 139, 250, 0.28);
+    display: flex; align-items: center; padding: 0 20px; gap: 12px; backdrop-filter: blur(8px);
+  }
+  .brand-logo {
+    font-size: 20px; font-weight: 900; letter-spacing: 0.5px;
+    background: linear-gradient(90deg, #FDE047, #F472B6, #38BDF8);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .room-code-pill {
+    background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px; padding: 5px 14px; font-size: 15px; font-weight: 800; color: #FDE047;
+    letter-spacing: 1px;
+  }
+  .bar-spacer { flex: 1; }
+  .bar-btn {
+    height: 38px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.28);
+    background: rgba(255,255,255,0.12); color: #FFF; font-weight: 700; font-size: 13.5px;
+    padding: 0 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .bar-btn:hover { background: rgba(255,255,255,0.22); }
+  .bar-btn.danger { background: #DC2626; border-color: #FCA5A5; }
+  .bar-btn.danger:hover { background: #B91C1C; }
+  .bar-btn.success { background: #16A34A; border-color: #86EFAC; }
+  .bar-btn.success:hover { background: #15803D; }
+
+  /* SCREEN 2: LOBBY */
+  .lobby-body {
+    flex: 1; min-height: 0; display: flex; padding: 20px 28px; gap: 24px; overflow: hidden;
+  }
+  .lobby-left {
+    width: 340px; flex-shrink: 0; background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(196, 181, 253, 0.35); border-radius: 20px;
+    padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    text-align: center;
+  }
+  .qr-wrapper {
+    background: #FFFFFF; padding: 12px; border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+  }
+  .qr-wrapper img, .qr-wrapper canvas { display: block; }
+  .lobby-meta {
+    font-size: 13.5px; color: #E2E8F0; line-height: 1.5; font-weight: 600;
+  }
+  .lobby-start-btn {
+    width: 100%; height: 56px; border: none; border-radius: 28px;
+    background: linear-gradient(135deg, #22C55E, #16A34A);
+    color: #FFF; font-size: 19px; font-weight: 900; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4); margin-top: auto;
+  }
+  .lobby-start-btn:hover { filter: brightness(1.08); }
+  .lobby-right {
+    flex: 1; min-width: 0; background: rgba(15, 23, 42, 0.45);
+    border: 1.5px solid rgba(148, 163, 184, 0.25); border-radius: 20px;
+    padding: 18px 22px; display: flex; flex-direction: column; gap: 14px; overflow: hidden;
+  }
+  .lobby-right-hdr {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 18px; font-weight: 800; color: #FDE047;
+  }
+  .players-grid {
+    flex: 1; overflow-y: auto; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 12px;
+  }
+  .player-chip {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.55), rgba(59, 130, 246, 0.45));
+    border: 1.5px solid rgba(255,255,255,0.35); border-radius: 14px;
+    padding: 10px 16px; display: inline-flex; align-items: center; gap: 10px;
+    font-size: 16px; font-weight: 800; animation: popIn 0.28s ease-out;
+  }
+  .player-chip .av { font-size: 24px; }
+  @keyframes popIn {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  /* SCREEN 3: LIVE LEADERBOARD */
+  .accuracy-wrap {
+    padding: 14px 28px 8px; flex-shrink: 0;
+  }
+  .acc-bar-outer {
+    max-width: 1040px; margin: 0 auto; display: flex; align-items: center; gap: 12px;
+    background: rgba(15, 23, 42, 0.65); border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 16px; padding: 8px 14px; position: relative;
+  }
+  .acc-track {
+    flex: 1; height: 24px; background: rgba(255,255,255,0.1); border-radius: 12px;
+    overflow: hidden; display: flex;
+  }
+  .acc-correct {
+    background: linear-gradient(90deg, #22C55E, #4ADE80); height: 100%;
+    transition: width 0.35s ease; display: flex; align-items: center; padding-left: 10px;
+    font-size: 12px; font-weight: 900; color: #052E16;
+  }
+  .acc-wrong {
+    background: linear-gradient(90deg, #F43F5E, #EF4444); height: 100%;
+    transition: width 0.35s ease; display: flex; align-items: center; justify-content: flex-end;
+    padding-right: 10px; font-size: 12px; font-weight: 900; color: #FFF;
+  }
+  .acc-badge {
+    min-width: 78px; text-align: center; background: #FFFFFF; color: #0F172A;
+    border-radius: 12px; padding: 4px 10px; font-size: 14px; font-weight: 900;
+  }
+  .lb-container {
+    flex: 1; min-height: 0; max-width: 1040px; width: 100%; margin: 8px auto 16px;
+    background: rgba(15, 23, 42, 0.58); border: 1.5px solid rgba(167, 139, 250, 0.3);
+    border-radius: 18px; display: flex; flex-direction: column; overflow: hidden;
+  }
+  .lb-head {
+    display: grid; grid-template-columns: 64px 230px 1fr 110px 120px;
+    padding: 12px 18px; background: rgba(255,255,255,0.06);
+    font-size: 13px; font-weight: 800; color: #CBD5E1; text-transform: uppercase;
+  }
+  .lb-list {
+    flex: 1; overflow-y: auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px;
+  }
+  .lb-row {
+    display: grid; grid-template-columns: 64px 230px 1fr 110px 120px; align-items: center;
+    padding: 10px 14px; border-radius: 12px; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1); transition: all 0.25s ease;
+  }
+  .lb-row.rank-1 { background: linear-gradient(90deg, rgba(250, 204, 21, 0.28), rgba(255,255,255,0.08)); border-color: #FACC15; }
+  .lb-row.rank-2 { background: linear-gradient(90deg, rgba(203, 213, 225, 0.22), rgba(255,255,255,0.08)); border-color: #CBD5E1; }
+  .lb-row.rank-3 { background: linear-gradient(90deg, rgba(249, 115, 22, 0.22), rgba(255,255,255,0.08)); border-color: #FB923C; }
+  .lb-rank { font-size: 18px; font-weight: 900; color: #FDE047; }
+  .lb-name { display: flex; align-items: center; gap: 10px; font-size: 15.5px; font-weight: 800; overflow: hidden; }
+  .lb-name span.txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lb-prog-bar {
+    height: 22px; background: rgba(15, 23, 42, 0.6); border-radius: 11px;
+    overflow: hidden; position: relative; margin-right: 16px; display: flex;
+  }
+  .lb-prog-ok { background: linear-gradient(90deg, #A855F7, #38BDF8); height: 100%; transition: width 0.3s; }
+  .lb-prog-err { background: #F43F5E; height: 100%; transition: width 0.3s; }
+  .lb-prog-txt {
+    position: absolute; inset: 0; display: flex; align-items: center; padding: 0 10px;
+    font-size: 12px; font-weight: 800; color: #FFF; text-shadow: 0 1px 2px #000;
+  }
+  .lb-time { font-size: 14px; font-weight: 700; color: #94A3B8; text-align: right; padding-right: 12px; }
+  .lb-score { font-size: 19px; font-weight: 900; color: #4ADE80; text-align: right; }
+
+  /* SCREEN 4: SUMMARY & PODIUM + MATRIX */
+  #summaryPage { overflow-y: auto; }
+  .podium-section {
+    position: relative; min-height: 310px; flex-shrink: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    padding: 18px 20px 22px; overflow: hidden;
+  }
+  #fireworksCanvas {
+    position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+  }
+  .podium-title {
+    position: relative; z-index: 2; font-size: 26px; font-weight: 900; color: #FDE047;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.5); margin-bottom: 16px;
+  }
+  .podium-stage {
+    position: relative; z-index: 2; display: flex; align-items: flex-end; justify-content: center;
+    gap: 18px; width: 100%; max-width: 720px;
+  }
+  .podium-slot {
+    flex: 1; max-width: 210px; display: flex; flex-direction: column; align-items: center;
+  }
+  .podium-av { font-size: 46px; margin-bottom: 4px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4)); }
+  .podium-name { font-size: 16px; font-weight: 900; text-align: center; margin-bottom: 2px; }
+  .podium-pts { font-size: 14px; font-weight: 800; color: #4ADE80; margin-bottom: 8px; }
+  .podium-block {
+    width: 100%; border-radius: 14px 14px 0 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; font-weight: 900; color: #FFF;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+  }
+  .podium-block.p1 { height: 120px; background: linear-gradient(180deg, #FACC15, #CA8A04); font-size: 36px; }
+  .podium-block.p2 { height: 92px; background: linear-gradient(180deg, #CBD5E1, #64748B); font-size: 30px; }
+  .podium-block.p3 { height: 72px; background: linear-gradient(180deg, #FB923C, #C2410C); font-size: 26px; }
+
+  .matrix-section {
+    flex: 1; padding: 14px 24px 28px;
+  }
+  .matrix-card {
+    background: rgba(15, 23, 42, 0.78); border: 1.5px solid rgba(167, 139, 250, 0.35);
+    border-radius: 18px; padding: 16px; overflow-x: auto;
+  }
+  .matrix-hdr-row {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 10px; margin-bottom: 12px;
+  }
+  .matrix-tip { font-size: 13.5px; color: #CBD5E1; font-weight: 600; }
+  .matrix-table {
+    width: 100%; border-collapse: collapse; font-size: 14px; min-width: 600px;
+  }
+  .matrix-table th, .matrix-table td {
+    border-bottom: 1px solid rgba(255,255,255,0.1); padding: 9px 8px; text-align: center;
+  }
+  .matrix-table th.left, .matrix-table td.left { text-align: left; }
+  .q-col-btn {
+    background: rgba(124, 58, 237, 0.45); border: 1.5px solid #A78BFA; color: #FFF;
+    border-radius: 10px; padding: 5px 8px; cursor: pointer; font-weight: 800; font-size: 13px;
+    display: inline-flex; flex-direction: column; align-items: center; min-width: 54px;
+    transition: transform 0.1s, background 0.15s;
+  }
+  .q-col-btn:hover { background: #7C3AED; transform: translateY(-2px); }
+  .q-col-btn.hard { border-color: #FB7185; background: rgba(225, 29, 72, 0.4); }
+  .q-col-pct { font-size: 11px; color: #FDE047; margin-top: 2px; }
+  .cell-badge {
+    display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+    min-width: 34px; height: 30px; border-radius: 999px; font-weight: 900; font-size: 13px;
+    padding: 0 6px;
+  }
+  .cell-ok { background: #22C55E; color: #052E16; }
+  .cell-err { background: #EF4444; color: #FFF; }
+  .cell-none { background: rgba(255,255,255,0.12); color: #94A3B8; }
+  .pw-tag {
+    font-size: 10px; background: #FACC15; color: #78350F; border-radius: 6px;
+    padding: 1px 4px; font-weight: 900; margin-left: 2px;
+  }
+
+  /* =====================================================================
+     MODALS (QUESTION REVIEW & MESSAGE)
+     ===================================================================== */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+    display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+  }
+  .modal-box {
+    background: #F8FAFC; color: #0F172A; border-radius: 18px; width: 100%; max-width: 860px;
+    max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    padding: 16px 20px; gap: 12px; box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+  }
+  .modal-box.sm { max-width: 440px; }
+  .modal-title { font-size: 18px; font-weight: 900; color: #4C1D95; margin: 0; }
+  .modal-sol-frame {
+    flex: 1; min-height: 300px; max-height: 68vh; background: #FFF;
+    border: 1.5px solid #C4B5FD; border-radius: 14px; display: flex; flex-direction: column; overflow: hidden;
+  }
+  #reviewBody {
+    flex: 1; overflow-y: auto; padding: 18px 22px; font-size: var(--sol-font-size); line-height: 1.48;
+  }
+  #reviewBody .tikz-svg { height: var(--sol-img-h); }
+  #reviewBody .bbt-table { width: min(96%, calc(640px * var(--sol-img-scale))); font-size: calc(var(--sol-font-size) * 0.9); }
+  .review-opt {
+    padding: 8px 12px; border: 1.5px solid #CBD5E1; border-radius: 10px; margin: 6px 0;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .review-opt.correct { background: #DCFCE7; border-color: #22C55E; font-weight: 800; }
+  .review-sol-box {
+    margin-top: 14px; padding: 12px 16px; background: #FFFBEB; border: 1.5px solid #FCD34D;
+    border-radius: 12px;
+  }
+  .zoom-bar {
+    height: 36px; flex-shrink: 0; background: #F5F3FF; border-top: 1px solid #DDD6FE;
+    padding: 0 14px; display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+  }
+  .zoom-btn {
+    background: #FFF; border: 1.5px solid #A78BFA; color: #4C1D95; border-radius: 6px;
+    padding: 2px 9px; font-weight: 800; cursor: pointer;
+  }
+  .modal-close-btn {
+    height: 44px; border: none; border-radius: 10px;
+    background: linear-gradient(135deg, #7C3AED, #4C1D95); color: #FFF;
+    font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+
+  /* =====================================================================
+     MATH / TIKZ / BBT RENDERING
+     ===================================================================== */
+  .center-block { display: flex; justify-content: center; align-items: center; margin: 6px 0; width: 100%; }
+  .tikz-svg { height: var(--img-h); max-width: 96%; width: auto; display: block; margin: 0 auto; border-radius: 6px; background: #FFF; border: 1px solid #E2E8F0; padding: 4px; }
+  .tikz-fallback { display: inline-block; background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; border-radius: 8px; padding: 6px 12px; font-size: 14px; }
+  .bbt-wrap { display: flex; justify-content: center; width: 100%; margin: 4px 0; }
+  .bbt-table { border-collapse: collapse; width: min(98%, calc(600px * var(--img-scale))); background: #FFF; color: #0F172A; border: 1.8px solid #1E293B; font-size: calc(var(--font-size) * 0.85); }
+  .bbt-table th, .bbt-table td { border: 1.4px solid #1E293B; padding: 0; }
+  .bbt-head { width: 48px; text-align: center; background: #F8FAFC; font-weight: 700; padding: 3px 5px !important; }
+  .bbt-rel { position: relative; width: 100%; height: 100%; }
+  .bbt-row-x, .bbt-row-line { height: 28px; }
+  .bbt-row-var { height: 78px; }
+  .bbt-pt, .bbt-sign { position: absolute; top: 50%; transform: translate(-50%, -50%); white-space: nowrap; }
+  .bbt-dbar { position: absolute; top: 0; bottom: 0; width: 5px; transform: translateX(-50%); border-left: 1.5px solid #1E293B; border-right: 1.5px solid #1E293B; background: #FFF; }
+  .bbt-tbar { position: absolute; top: 0; bottom: 0; border-left: 1.5px dashed #64748B; }
+  .bbt-hatch { position: absolute; top: 0; bottom: 0; background: repeating-linear-gradient(-45deg, #E2E8F0, #E2E8F0 4px, #FFF 4px, #FFF 9px); }
+  .bbt-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .bbt-val { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; background: rgba(255,255,255,0.9); padding: 0 3px; border-radius: 4px; }
+  .bbt-y-top { top: 20%; }
+  .bbt-y-bot { top: 80%; }
+  .math-table { border-collapse: collapse; margin: 6px auto; background: #FFF; color: #0F172A; }
+  .math-table td { border: 1px solid #64748B; padding: 5px 10px; }
+
+  /* =====================================================================
+     PHONE STUDENT MODE (?role=phone)
+     ===================================================================== */
+  #phoneApp {
+    width: 100%; height: 100%; color: #FFF;
+    background: linear-gradient(160deg, #3B0764 0%, #1E1B4B 55%, #0F172A 100%);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .p-join-wrap {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px; gap: 16px; max-width: 440px; width: 100%; margin: 0 auto; overflow-y: auto;
+  }
+  .p-card {
+    width: 100%; background: rgba(255,255,255,0.1); border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 14px;
+    backdrop-filter: blur(8px);
+  }
+  .p-input {
+    width: 100%; padding: 13px 16px; border-radius: 12px; border: 2px solid #A78BFA;
+    font-size: 17px; font-weight: 800; text-align: center; outline: none;
+  }
+  .avatar-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  }
+  .av-btn {
+    height: 48px; border-radius: 12px; border: 2px solid transparent;
+    background: rgba(255,255,255,0.12); font-size: 26px; cursor: pointer;
+  }
+  .av-btn.selected { border-color: #FDE047; background: rgba(250, 204, 21, 0.28); transform: scale(1.06); }
+  .p-btn-main {
+    width: 100%; height: 52px; border: none; border-radius: 14px;
+    background: linear-gradient(135deg, #22C55E, #16A34A); color: #FFF;
+    font-size: 18px; font-weight: 900; cursor: pointer;
+  }
+
+  /* Phone Playing Screen */
+  .p-play-wrap {
+    flex: 1; display: flex; flex-direction: column; max-width: 560px; width: 100%;
+    margin: 0 auto; padding: 10px 12px 14px; gap: 10px; overflow: hidden;
+  }
+  .p-top-hud {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(255,255,255,0.12); border-radius: 14px; padding: 8px 12px;
+    font-weight: 800; font-size: 14px;
+  }
+  .p-timer {
+    background: #FFF; color: #4C1D95; padding: 3px 12px; border-radius: 999px; font-size: 16px; font-weight: 900;
+  }
+  .p-timer.urgent { background: #FEE2E2; color: #DC2626; }
+  .p-power-row {
+    display: flex; gap: 10px;
+  }
+  .p-pw-btn {
+    flex: 1; height: 40px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.35);
+    background: rgba(255,255,255,0.12); color: #FFF; font-weight: 800; font-size: 13.5px;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .p-pw-btn.active {
+    background: #FACC15; color: #78350F; border-color: #FEF08A; box-shadow: 0 0 14px rgba(250, 204, 21, 0.7);
+  }
+  .p-pw-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .p-q-box {
+    flex: 1; min-height: 110px; overflow-y: auto; background: #FFFFFF; color: #0F172A;
+    border-radius: 16px; padding: 12px 14px; font-size: 16px; font-weight: 600; line-height: 1.45;
+  }
+  .p-opts-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; flex-shrink: 0;
+  }
+  .p-opt-btn {
+    min-height: 62px; max-height: 120px; overflow-y: auto; border-radius: 14px; border: 2px solid rgba(255,255,255,0.4);
+    color: #FFF; font-size: 15px; font-weight: 700; padding: 8px 10px; cursor: pointer;
+    display: flex; align-items: center; gap: 8px; text-align: left;
+  }
+  .p-opt-btn.c0 { background: #2563EB; }
+  .p-opt-btn.c1 { background: #0D9488; }
+  .p-opt-btn.c2 { background: #D97706; }
+  .p-opt-btn.c3 { background: #DB2777; }
+  .p-opt-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .p-opt-btn.is-correct { background: #22C55E !important; opacity: 1 !important; border-color: #BBF7D0; }
+  .p-opt-btn.is-wrong { background: #DC2626 !important; opacity: 1 !important; border-color: #FECACA; }
+  .p-opt-letter {
+    width: 28px; height: 28px; border-radius: 50%; background: rgba(0,0,0,0.28);
+    display: flex; align-items: center; justify-content: center; font-weight: 900; flex-shrink: 0;
+  }
+  .p-feedback {
+    text-align: center; font-size: 16px; font-weight: 900; padding: 8px; border-radius: 12px;
+    min-height: 38px; display: flex; align-items: center; justify-content: center;
+  }
+  .p-feedback.ok { background: #16A34A; color: #FFF; }
+  .p-feedback.err { background: #DC2626; color: #FFF; }
+  #errOverlay {
+    position: fixed; inset: 0; background: rgba(15, 23, 42, 0.94);
+    display: none; align-items: center; justify-content: center; padding: 24px; z-index: 99;
+  }
+  .err-card {
+    background: #FFF; color: #0F172A; border-radius: 20px; padding: 24px; max-width: 360px; text-align: center;
+  }
+  .err-card h2 { margin: 0 0 10px; color: #DC2626; }
+</style>
+</head>
+<body>
+
+<!-- =======================================================================
+     HOST APPLICATION (TEACHER SCREEN)
+     ======================================================================= -->
+<div id="hostApp" class="hidden">
+
+  <!-- SCREEN 1: SETUP -->
+  <div id="setupPage">
+    <div class="setup-header">
+      <h1 class="setup-title">⚡ iTeX Speed <span class="badge-brand">Đấu Trường Tốc Độ</span></h1>
+      <div style="display:flex; gap:8px;">
+        <input id="fileTexInput" type="file" accept=".tex,.txt" class="hidden">
+        <button id="btnOpenTex" class="btn-primary-sm">📂 Mở file đề .tex / .txt</button>
+        <button id="btnInsertSample" class="btn-outline-sm">📝 Đề mẫu</button>
+      </div>
+    </div>
+
+    <!-- Cài đặt thời gian & điểm -->
+    <div class="setup-card">
+      <span class="setup-label">⏱ Thời gian:</span>
+      <input id="inTimePerQ" class="setup-input num-in" type="number" min="5" max="300" value="25">
+      <span class="setup-suffix">giây/câu</span>
+
+      <span class="setup-label">🎯 Điểm mỗi câu đúng:</span>
+      <input id="inBasePts" class="setup-input num-in" type="number" min="10" max="1000" step="10" value="100">
+      <span class="setup-suffix">điểm</span>
+
+      <label class="chk-wrap" style="margin-left:8px;">
+        <input id="chkSpeedBonus" type="checkbox" checked>
+        <span>⚡ Thưởng tốc độ (+tối đa 50đ)</span>
+      </label>
+      <label class="chk-wrap">
+        <input id="chkShuffleQ" type="checkbox">
+        <span>🔀 Xáo trộn câu hỏi theo từng HS</span>
+      </label>
+    </div>
+
+    <!-- Cài đặt Quyền trợ giúp -->
+    <div class="setup-card power-card">
+      <span class="setup-label" style="color:#6D28D9;">🎁 Quyền trợ giúp mỗi HS:</span>
+      <span class="setup-label">⚡ Số lượt x2 điểm:</span>
+      <input id="inX2Count" class="setup-input num-in" type="number" min="0" max="20" value="2">
+
+      <span class="setup-label">⭐ Số lượt Ngôi sao hy vọng:</span>
+      <input id="inStarCount" class="setup-input num-in" type="number" min="0" max="20" value="1">
+
+      <span class="setup-label">💎 Điểm thưởng Ngôi sao:</span>
+      <input id="inStarBonus" class="setup-input num-in" type="number" min="50" max="2000" step="50" value="200">
+      <span class="setup-suffix">điểm (khi đúng)</span>
+    </div>
+
+    <textarea id="latexEditor" placeholder="Dán các câu hỏi được tạo từ phần mềm iTeX (\begin{ex}...\choice...\loigiai{...}\end{ex}) vào đây..."></textarea>
+
+    <div class="setup-footer">
+      <div id="lblQCount">Chưa có câu hỏi nào được nhận diện.</div>
+      <button id="btnCreateGame">🚀 TẠO TRÒ CHƠI</button>
+    </div>
+  </div>
+
+  <!-- SCREEN 2: LOBBY (QR CODE & WAITING ROOM) -->
+  <div id="lobbyPage" class="dark-screen hidden">
+    <div class="top-bar">
+      <div class="brand-logo">⚡ iTeX Speed</div>
+      <div id="lobbyRoomCode" class="room-code-pill">MÃ PHÒNG: ------</div>
+      <div class="bar-spacer"></div>
+      <button id="btnLobbyMusic" class="bar-btn">🎵 Nhạc: Bật</button>
+      <button id="btnLobbyBack" class="bar-btn">⚙️ Soạn lại đề</button>
+    </div>
+    <div class="lobby-body">
+      <div class="lobby-left">
+        <div style="font-size:18px; font-weight:900; color:#FDE047;">📱 QUÉT MÃ QR ĐỂ THAM GIA</div>
+        <div id="lobbyQrBox" class="qr-wrapper"></div>
+        <div id="lobbyInfoText" class="lobby-meta"></div>
+        <div id="lobbyFileWarn" class="lobby-meta hidden" style="color:#FCA5A5;">
+          ⚠️ Đang chạy file:// cục bộ. Hãy đưa lên GitHub Pages để HS quét mã QR!
+        </div>
+        <button id="btnStartMatch" class="lobby-start-btn">▶ BẮT ĐẦU TRÒ CHƠI</button>
+      </div>
+      <div class="lobby-right">
+        <div class="lobby-right-hdr">
+          <span>👥 Học sinh đã sẵn sàng</span>
+          <span id="lobbyPlayerCount">0 học sinh</span>
+        </div>
+        <div id="lobbyPlayersGrid" class="players-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCREEN 3: LIVE ARENA (LEADERBOARD) -->
+  <div id="arenaPage" class="dark-screen hidden">
+    <div class="top-bar">
+      <div class="brand-logo">⚡ iTeX Speed</div>
+      <div id="arenaRoomCode" class="room-code-pill">MÃ PHÒNG: ------</div>
+      <div id="arenaFinishedCount" style="font-weight:800; color:#93C5FD; font-size:14px;">Hoàn thành: 0/0</div>
+      <div class="bar-spacer"></div>
+      <button id="btnArenaMusic" class="bar-btn">🎵 Nhạc: Bật</button>
+      <button id="btnFullscreen" class="bar-btn">⛶ Toàn màn hình</button>
+      <button id="btnEndGameEarly" class="bar-btn danger">⏹ Kết thúc &amp; Vinh danh</button>
+    </div>
+
+    <!-- Accuracy Progress Bar -->
+    <div class="accuracy-wrap">
+      <div class="acc-bar-outer">
+        <div class="acc-track">
+          <div id="accCorrectBar" class="acc-correct" style="width:0%">0</div>
+          <div id="accWrongBar" class="acc-wrong" style="width:0%">0</div>
+        </div>
+        <div id="accPctBadge" class="acc-badge">0% đúng</div>
+      </div>
+    </div>
+
+    <!-- Live Leaderboard -->
+    <div class="lb-container">
+      <div class="lb-head">
+        <div>Hạng</div>
+        <div>Học sinh</div>
+        <div>Tiến độ &amp; Chuỗi đúng</div>
+        <div style="text-align:right; padding-right:12px;">Thời gian</div>
+        <div style="text-align:right;">Tổng điểm</div>
+      </div>
+      <div id="lbList" class="lb-list"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 4: SUMMARY (PODIUM + MATRIX + REVIEW) -->
+  <div id="summaryPage" class="dark-screen hidden">
+    <div class="top-bar">
+      <div class="brand-logo">🏆 KẾT QUẢ iTeX Speed</div>
+      <div class="bar-spacer"></div>
+      <button id="btnExportExcel" class="bar-btn success">📊 Xuất Excel kết quả</button>
+      <button id="btnExitGame" class="bar-btn danger">🚪 Kết thúc trò chơi</button>
+    </div>
+
+    <div class="podium-section">
+      <canvas id="fireworksCanvas"></canvas>
+      <div class="podium-title">🎉 VINH DANH TOP 3 XUẤT SẮC NHẤT 🎉</div>
+      <div id="podiumStage" class="podium-stage"></div>
+    </div>
+
+    <div class="matrix-section">
+      <div class="matrix-card">
+        <div class="matrix-hdr-row">
+          <div style="font-size:17px; font-weight:900; color:#FDE047;">📋 BẢNG THỐNG KÊ CHI TIẾT TỪNG CÂU HỎI</div>
+          <div class="matrix-tip">💡 Bấm vào tiêu đề <b>Q1, Q2...</b> để xem lại đề bài và lời giải chữa cho học sinh (viền đỏ = câu nhiều HS sai).</div>
+        </div>
+        <table class="matrix-table">
+          <thead id="matrixHead"></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: REVIEW QUESTION & SOLUTION -->
+  <div id="reviewModal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h2 id="reviewModalTitle" class="modal-title">📖 Chữa câu hỏi</h2>
+      <div class="modal-sol-frame">
+        <div id="reviewBody"></div>
+        <div class="zoom-bar">
+          <span>🔍 Tinh chỉnh hiển thị:</span>
+          <span style="flex:1"></span>
+          <span>Chữ:</span>
+          <button class="zoom-btn" id="btnRevFontDec">A−</button>
+          <span id="lblRevFontVal">100%</span>
+          <button class="zoom-btn" id="btnRevFontInc">A+</button>
+          <span>| Hình:</span>
+          <button class="zoom-btn" id="btnRevImgDec">🖼−</button>
+          <span id="lblRevImgVal">100%</span>
+          <button class="zoom-btn" id="btnRevImgInc">🖼+</button>
+        </div>
+      </div>
+      <button id="btnCloseReview" class="modal-close-btn">Đóng</button>
+    </div>
+  </div>
+
+  <!-- MODAL: MESSAGE -->
+  <div id="msgModal" class="modal-backdrop hidden">
+    <div class="modal-box sm">
+      <h2 id="msgModalTitle" class="modal-title">Thông báo</h2>
+      <div id="msgModalBody" style="font-size:14.5px; line-height:1.5; white-space:pre-line;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button id="msgModalCancel" class="btn-gray-sm hidden">Hủy</button>
+        <button id="msgModalOk" class="btn-primary-sm">Đồng ý</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =======================================================================
+     PHONE STUDENT APPLICATION (?role=phone)
+     ======================================================================= -->
+<div id="phoneApp" class="hidden">
+  <!-- Phone Step 1: Join -->
+  <div id="pJoinScreen" class="p-join-wrap">
+    <div style="font-size:26px; font-weight:900; color:#FDE047;">⚡ iTeX Speed</div>
+    <div class="p-card">
+      <div style="text-align:center; font-weight:800; font-size:15px;">Nhập tên của bạn</div>
+      <input id="pNameInput" class="p-input" type="text" maxlength="24" placeholder="Ví dụ: Nguyễn Minh Anh">
+      <div style="text-align:center; font-weight:800; font-size:14px; color:#DDD6FE;">Chọn biểu tượng đại diện</div>
+      <div id="pAvatarGrid" class="avatar-grid"></div>
+      <button id="pBtnJoin" class="p-btn-main">🚀 THAM GIA NGAY</button>
+    </div>
+  </div>
+
+  <!-- Phone Step 2: Waiting -->
+  <div id="pWaitScreen" class="p-join-wrap hidden">
+    <div id="pWaitAv" style="font-size:74px;">🦊</div>
+    <div id="pWaitName" style="font-size:24px; font-weight:900; color:#FDE047;"></div>
+    <div class="p-card" style="text-align:center;">
+      <div style="font-size:18px; font-weight:800; color:#4ADE80;">✅ Đã vào phòng thành công!</div>
+      <div style="font-size:14.5px; color:#E2E8F0;">Hãy chờ giáo viên bấm nút <b>BẮT ĐẦU</b> trên màn hình lớn...</div>
+    </div>
+  </div>
+
+  <!-- Phone Step 3: Playing -->
+  <div id="pPlayScreen" class="p-play-wrap hidden">
+    <div class="p-top-hud">
+      <span id="pHudQ">Câu 1/10</span>
+      <span id="pHudTimer" class="p-timer">⏱ 25s</span>
+      <span id="pHudScore" style="color:#4ADE80;">🏆 0đ</span>
+    </div>
+    <div class="p-power-row">
+      <button id="pBtnX2" class="p-pw-btn">⚡ x2 điểm (<span id="pX2Left">2</span>)</button>
+      <button id="pBtnStar" class="p-pw-btn">⭐ Ngôi sao (<span id="pStarLeft">1</span>)</button>
+    </div>
+    <div id="pQBox" class="p-q-box"></div>
+    <div id="pFeedback" class="p-feedback hidden"></div>
+    <div class="p-opts-grid">
+      <button class="p-opt-btn c0" id="pOpt0"><span class="p-opt-letter">A</span><span class="p-opt-txt" id="pOptTxt0"></span></button>
+      <button class="p-opt-btn c1" id="pOpt1"><span class="p-opt-letter">B</span><span class="p-opt-txt" id="pOptTxt1"></span></button>
+      <button class="p-opt-btn c2" id="pOpt2"><span class="p-opt-letter">C</span><span class="p-opt-txt" id="pOptTxt2"></span></button>
+      <button class="p-opt-btn c3" id="pOpt3"><span class="p-opt-letter">D</span><span class="p-opt-txt" id="pOptTxt3"></span></button>
+    </div>
+  </div>
+
+  <!-- Phone Step 4: Finished -->
+  <div id="pDoneScreen" class="p-join-wrap hidden">
+    <div style="font-size:68px;">🎉</div>
+    <div style="font-size:24px; font-weight:900; color:#FDE047;">HOÀN THÀNH BÀI THI!</div>
+    <div class="p-card" style="text-align:center; gap:8px;">
+      <div id="pDoneScore" style="font-size:32px; font-weight:900; color:#4ADE80;">0 điểm</div>
+      <div id="pDoneStats" style="font-size:15px; font-weight:700; color:#E2E8F0;"></div>
+      <div style="font-size:13.5px; color:#CBD5E1; margin-top:6px;">Hãy hướng mắt lên màn hình lớn để xem bảng vinh danh Top 3!</div>
+    </div>
+  </div>
+
+  <div id="errOverlay">
+    <div class="err-card">
+      <h2 id="errTitle">Thông báo</h2>
+      <p id="errMsg" style="font-weight:600; color:#334155; line-height:1.5;"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================================
+   1. MUSIC & SOUND ENGINE (WEB AUDIO API - NO EXTERNAL MP3 NEEDED)
+   ============================================================================ */
+class AudioEngine {
+  constructor() {
+    this.enabled = true;
+    this.ctx = null;
+    this.bgmTimer = null;
+    this.mode = null; // 'lobby' | 'arena'
+    this.step = 0;
+  }
+  _ctx() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) this.ctx = new AC();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    return this.ctx;
+  }
+  _tone(freq, dur, type = 'triangle', vol = 0.14) {
+    if (!this.enabled || !freq) return;
+    const ctx = this._ctx();
+    if (!ctx) return;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = type;
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0.001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.015);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + dur + 0.02);
+  }
+  startBgm(mode) {
+    this.stopBgm();
+    this.mode = mode;
+    this.step = 0;
+    if (!this.enabled) return;
+    if (mode === 'lobby') {
+      // Nhạc nền hào hứng, vui tươi
+      const seq = [523, 659, 784, 1046, 880, 784, 659, 784, 587, 740, 880, 1175, 988, 880, 784, 659];
+      this.bgmTimer = setInterval(() => {
+        if (!this.enabled) return;
+        this._tone(seq[this.step % seq.length], 0.22, 'triangle', 0.11);
+        if (this.step % 4 === 0) this._tone(seq[this.step % seq.length] / 2, 0.35, 'sine', 0.12);
+        this.step++;
+      }, 260);
+    } else if (mode === 'arena') {
+      // Nhạc nền kịch tính, hồi hộp
+      const bass = [146.8, 146.8, 174.6, 164.8, 146.8, 146.8, 196.0, 174.6];
+      const lead = [587, 0, 698, 659, 587, 0, 880, 784];
+      this.bgmTimer = setInterval(() => {
+        if (!this.enabled) return;
+        this._tone(bass[this.step % bass.length], 0.16, 'sawtooth', 0.06);
+        const l = lead[this.step % lead.length];
+        if (l) this._tone(l, 0.14, 'square', 0.05);
+        this.step++;
+      }, 195);
+    }
+  }
+  stopBgm() {
+    if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
+  }
+  toggle() {
+    this.enabled = !this.enabled;
+    if (!this.enabled) this.stopBgm();
+    else if (this.mode) this.startBgm(this.mode);
+    return this.enabled;
+  }
+  playJoin() { this._tone(660, 0.1, 'sine', 0.15); setTimeout(() => this._tone(880, 0.15, 'sine', 0.15), 80); }
+  playCorrect() { this._tone(587, 0.1, 'triangle', 0.2); setTimeout(() => this._tone(880, 0.22, 'triangle', 0.22), 90); }
+  playWrong() { this._tone(240, 0.25, 'sawtooth', 0.14); }
+  playFanfare() {
+    const notes = [[523, 0], [659, 130], [784, 260], [1046, 390], [784, 540], [1046, 660]];
+    notes.forEach(([f, d]) => setTimeout(() => this._tone(f, 0.35, 'triangle', 0.2), d));
+  }
+}
+
+/* ============================================================================
+   2. LATEX / iTeX PARSER + TKZ-TAB & TIKZ RENDERER (FROM z2.txt)
+   ============================================================================ */
+function extractBraceGroup(text, startPos) {
+  let i = startPos, n = text.length;
+  while (i < n && /\s/.test(text[i])) i++;
+  if (i >= n || text[i] !== '{') return [null, startPos];
+  let depth = 0, contentStart = i + 1;
+  while (i < n) {
+    const ch = text[i];
+    if (ch === '\\' && i + 1 < n) { i += 2; continue; }
+    if (ch === '{') depth++;
+    else if (ch === '}') { depth--; if (depth === 0) return [text.slice(contentStart, i), i + 1]; }
+    i++;
+  }
+  return [null, startPos];
+}
+function extractBracketGroup(text, startPos) {
+  let i = startPos, n = text.length;
+  while (i < n && /\s/.test(text[i])) i++;
+  if (i >= n || text[i] !== '[') return [null, startPos];
+  let depth = 0, contentStart = i + 1;
+  while (i < n) {
+    const ch = text[i];
+    if (ch === '\\' && i + 1 < n) { i += 2; continue; }
+    if (ch === '[') depth++;
+    else if (ch === ']') { depth--; if (depth === 0) return [text.slice(contentStart, i), i + 1]; }
+    i++;
+  }
+  return [null, startPos];
+}
+function splitTopLevel(text, sep = ',') {
+  const parts = []; let cur = '', depth = 0, inMath = false, i = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    if (ch === '\\' && i + 1 < text.length) { cur += ch + text[i + 1]; i += 2; continue; }
+    if (ch === '$') inMath = !inMath;
+    else if (ch === '{') depth++;
+    else if (ch === '}') depth = Math.max(0, depth - 1);
+    if (ch === sep && depth === 0 && !inMath) { parts.push(cur); cur = ''; } else cur += ch;
+    i++;
+  }
+  parts.push(cur); return parts;
+}
+function escapeHtmlMathSafe(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function wrapMathIfNeeded(val) {
+  val = val.trim(); if (!val) return '';
+  return val.includes('$') ? escapeHtmlMathSafe(val) : `$${escapeHtmlMathSafe(val)}$`;
+}
+function simpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(16).slice(0, 8);
+}
+function renderTkzTabHtml(tikzCode) {
+  const initM = /\\tkzTabInit\b/.exec(tikzCode);
+  if (!initM) return null;
+  let pos = initM.index + initM[0].length;
+  [, pos] = extractBracketGroup(tikzCode, pos);
+  let rowsRaw, xsRaw;
+  [rowsRaw, pos] = extractBraceGroup(tikzCode, pos);
+  [xsRaw, pos] = extractBraceGroup(tikzCode, pos);
+  if (rowsRaw === null || xsRaw === null) return null;
+  const rowHeaders = splitTopLevel(rowsRaw, ',').filter(it => it.trim()).map(it => wrapMathIfNeeded(it.split('/')[0].trim()));
+  const xVals = splitTopLevel(xsRaw, ',').map(v => wrapMathIfNeeded(v));
+  const n = xVals.length; if (n < 2) return null;
+  const xPcts = Array.from({ length: n }, (_, i) => 7.5 + i * (85.0 / (n - 1)));
+  const xCells = xVals.map((v, i) => `<div class="bbt-pt" style="left:${xPcts[i].toFixed(2)}%;">${v}</div>`).join('');
+  const bodyRows = [`<tr><th class="bbt-head">${rowHeaders[0] || '$x$'}</th><td class="bbt-row-x"><div class="bbt-rel">${xCells}</div></td></tr>`];
+  let headerIdx = 1;
+  const cmdRe = /\\(tkzTabLine|tkzTabVar)\b/g; let m;
+  while ((m = cmdRe.exec(tikzCode)) !== null) {
+    const cmdName = m[1]; let p = m.index + m[0].length;
+    [, p] = extractBracketGroup(tikzCode, p); let arg; [arg, p] = extractBraceGroup(tikzCode, p);
+    if (arg === null) continue;
+    const rowLbl = headerIdx < rowHeaders.length ? rowHeaders[headerIdx] : ''; headerIdx++;
+    if (cmdName === 'tkzTabLine') {
+      const tokens = splitTopLevel(arg, ',').map(t => t.trim());
+      while (tokens.length < 2 * n - 1) tokens.push('');
+      const itemsHtml = [];
+      for (let idx = 0; idx < 2 * n - 1; idx++) {
+        const tok = tokens[idx]; if (!tok) continue;
+        if (idx % 2 === 0) {
+          const px = xPcts[idx / 2];
+          if (tok === 'd') itemsHtml.push(`<div class="bbt-dbar" style="left:${px.toFixed(2)}%;"></div>`);
+          else if (tok === 't') itemsHtml.push(`<div class="bbt-tbar" style="left:${px.toFixed(2)}%;"></div>`);
+          else if (tok === 'z') itemsHtml.push(`<div class="bbt-tbar" style="left:${px.toFixed(2)}%;"></div><div class="bbt-pt" style="left:${px.toFixed(2)}%;">$0$</div>`);
+          else itemsHtml.push(`<div class="bbt-pt" style="left:${px.toFixed(2)}%;">${wrapMathIfNeeded(tok)}</div>`);
+        } else {
+          const lp = xPcts[(idx - 1) / 2], rp = xPcts[(idx - 1) / 2 + 1];
+          if (tok === 'h') itemsHtml.push(`<div class="bbt-hatch" style="left:${lp.toFixed(2)}%; width:${(rp - lp).toFixed(2)}%;"></div>`);
+          else itemsHtml.push(`<div class="bbt-sign" style="left:${((lp + rp) / 2).toFixed(2)}%;">${wrapMathIfNeeded(tok)}</div>`);
+        }
+      }
+      bodyRows.push(`<tr><th class="bbt-head">${rowLbl}</th><td class="bbt-row-line"><div class="bbt-rel">${itemsHtml.join('')}</div></td></tr>`);
+    } else if (cmdName === 'tkzTabVar') {
+      const rawNodes = splitTopLevel(arg, ',').map(t => t.trim());
+      const nodes = [];
+      for (let i = 0; i < Math.min(n, rawNodes.length); i++) {
+        const parts = rawNodes[i].split('/'); const tag = parts[0].trim();
+        if (tag.startsWith('R')) nodes.push({ type: 'skip', i });
+        else if (tag.includes('D')) {
+          const dPos = tag.indexOf('D'), ls = tag.slice(0, dPos), rs = tag.slice(dPos + 1);
+          const vals = parts.slice(1).map(s => s.trim());
+          const lv = (ls && vals.length) ? vals[0] : '';
+          const rv = (ls && rs && vals.length >= 2) ? vals[1] : ((!ls && rs && vals.length) ? vals[0] : '');
+          nodes.push({ type: 'double', i, l_lvl: ls.includes('+') ? 'top' : (ls.includes('-') ? 'bot' : null), r_lvl: rs.includes('+') ? 'top' : (rs.includes('-') ? 'bot' : null), l_val: lv ? wrapMathIfNeeded(lv) : '', r_val: rv ? wrapMathIfNeeded(rv) : '' });
+        } else {
+          nodes.push({ type: 'single', i, lvl: tag.includes('+') ? 'top' : 'bot', val: parts.length > 1 ? wrapMathIfNeeded(parts[1]) : '' });
+        }
+      }
+      const W = 640.0, H = 96.0, yTop = 20.0, yBot = 76.0;
+      const labelsHtml = [], svgElems = []; const uid = simpleHash(arg);
+      for (const nd of nodes) {
+        const pxPct = xPcts[nd.i];
+        if (nd.type === 'single') labelsHtml.push(`<div class="bbt-val ${nd.lvl === 'top' ? 'bbt-y-top' : 'bbt-y-bot'}" style="left:${pxPct.toFixed(2)}%;">${nd.val}</div>`);
+        else if (nd.type === 'double') {
+          const xs = (pxPct / 100.0) * W;
+          svgElems.push(`<line x1="${(xs - 2.5).toFixed(1)}" y1="0" x2="${(xs - 2.5).toFixed(1)}" y2="${H}" stroke="#1E293B" stroke-width="1.6"/><line x1="${(xs + 2.5).toFixed(1)}" y1="0" x2="${(xs + 2.5).toFixed(1)}" y2="${H}" stroke="#1E293B" stroke-width="1.6"/>`);
+          if (nd.l_val) labelsHtml.push(`<div class="bbt-val ${nd.l_lvl === 'top' ? 'bbt-y-top' : 'bbt-y-bot'}" style="left:${Math.max(3.0, pxPct - 5.2).toFixed(2)}%;">${nd.l_val}</div>`);
+          if (nd.r_val) labelsHtml.push(`<div class="bbt-val ${nd.r_lvl === 'top' ? 'bbt-y-top' : 'bbt-y-bot'}" style="left:${Math.min(97.0, pxPct + 5.2).toFixed(2)}%;">${nd.r_val}</div>`);
+        }
+      }
+      const active = nodes.filter(nd => nd.type !== 'skip');
+      for (let k = 0; k < active.length - 1; k++) {
+        const a = active[k], b = active[k + 1]; let x1, y1, x2, y2;
+        if (a.type === 'single') { x1 = (xPcts[a.i] / 100.0) * W; y1 = a.lvl === 'top' ? yTop : yBot; }
+        else { if (!a.r_lvl) continue; x1 = Math.min(W - 10, ((xPcts[a.i] + 5.2) / 100.0) * W); y1 = a.r_lvl === 'top' ? yTop : yBot; }
+        if (b.type === 'single') { x2 = (xPcts[b.i] / 100.0) * W; y2 = b.lvl === 'top' ? yTop : yBot; }
+        else { if (!b.l_lvl) continue; x2 = Math.max(10, ((xPcts[b.i] - 5.2) / 100.0) * W); y2 = b.l_lvl === 'top' ? yTop : yBot; }
+        const dx = x2 - x1, dy = y2 - y1, dist = Math.hypot(dx, dy); if (dist < 24) continue;
+        const pad = Math.min(28.0, dist * 0.28);
+        svgElems.push(`<line x1="${(x1 + dx * pad / dist).toFixed(1)}" y1="${(y1 + dy * pad / dist).toFixed(1)}" x2="${(x2 - dx * pad / dist).toFixed(1)}" y2="${(y2 - dy * pad / dist).toFixed(1)}" stroke="#1E293B" stroke-width="2" marker-end="url(#arr_${uid})"/>`);
+      }
+      const svg = `<svg class="bbt-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><marker id="arr_${uid}" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 L2,3.5 Z" fill="#1E293B"/></marker></defs>${svgElems.join('')}</svg>`;
+      bodyRows.push(`<tr><th class="bbt-head">${rowLbl}</th><td class="bbt-row-var"><div class="bbt-rel">${svg}${labelsHtml.join('')}</div></td></tr>`);
+    }
+  }
+  return `<div class="bbt-wrap"><table class="bbt-table">${bodyRows.join('')}</table></div>`;
+}
+function evalTikzExpr(expr, xVal) {
+  let s = expr.trim().replace(/\\x/g, '(x)').replace(/\^/g, '**');
+  s = s.replace(/(\d)\s*\(/g, '$1*(').replace(/\)\s*\(/g, ')*(').replace(/(\d)\s*x\b/g, '$1*x').replace(/\)\s*x\b/g, ')*x');
+  const fn = new Function('x', 'sin', 'cos', 'tan', 'exp', 'ln', 'log', 'abs', 'sqrt', 'pi', 'e', `return (${s});`);
+  return fn(xVal, Math.sin, Math.cos, Math.tan, Math.exp, Math.log, Math.log10, Math.abs, Math.sqrt, Math.PI, Math.E);
+}
+function renderSimpleTikzPlotSvg(tikzCode) {
+  if (!tikzCode.includes('plot') && !tikzCode.includes('\\draw')) return null;
+  let xmin = -3.0, ymin = -3.0, xmax = 4.0, ymax = 4.0;
+  const clipM = /\\clip\s*\(\s*([+-]?\d*\.?\d+)\s*,\s*([+-]?\d*\.?\d+)\s*\)\s*rectangle\s*\(\s*([+-]?\d*\.?\d+)\s*,\s*([+-]?\d*\.?\d+)\s*\)/.exec(tikzCode);
+  if (clipM) {
+    const [x1, y1, x2, y2] = clipM.slice(1, 5).map(Number);
+    xmin = Math.min(x1, x2); xmax = Math.max(x1, x2); ymin = Math.min(y1, y2); ymax = Math.max(y1, y2);
+  }
+  const W = 260.0, H = 190.0, pad = 16.0;
+  const spanX = Math.max(0.5, xmax - xmin), spanY = Math.max(0.5, ymax - ymin);
+  const scale = Math.min((W - 2 * pad) / spanX, (H - 2 * pad) / spanY);
+  const usedW = spanX * scale, usedH = spanY * scale, ox = (W - usedW) / 2.0, oy = (H - usedH) / 2.0;
+  const pt = (x, y) => [ox + (x - xmin) * scale, oy + (ymax - y) * scale];
+  const uid = simpleHash(tikzCode);
+  const [x0L, y0L] = pt(xmin, 0), [x0R, y0R] = pt(xmax, 0), [x0B, y0B] = pt(0, ymin), [x0T, y0T] = pt(0, ymax), [ox0, oy0] = pt(0, 0);
+  const elems = [
+    `<line x1="${x0L.toFixed(1)}" y1="${y0L.toFixed(1)}" x2="${x0R.toFixed(1)}" y2="${y0R.toFixed(1)}" stroke="#0F172A" stroke-width="1.6" marker-end="url(#ax_${uid})"/>`,
+    `<line x1="${x0B.toFixed(1)}" y1="${y0B.toFixed(1)}" x2="${x0T.toFixed(1)}" y2="${y0T.toFixed(1)}" stroke="#0F172A" stroke-width="1.6" marker-end="url(#ax_${uid})"/>`,
+    `<text x="${(x0R - 6).toFixed(1)}" y="${(y0R + 14).toFixed(1)}" font-size="13" font-style="italic" font-family="serif" fill="#0F172A">x</text>`,
+    `<text x="${(x0T - 14).toFixed(1)}" y="${(y0T + 12).toFixed(1)}" font-size="13" font-style="italic" font-family="serif" fill="#0F172A">y</text>`,
+    `<text x="${(ox0 - 13).toFixed(1)}" y="${(oy0 + 14).toFixed(1)}" font-size="12" font-style="italic" font-family="serif" fill="#0F172A">O</text>`
+  ];
+  const curveElems = [];
+  const plotRe = /\\draw\[([^\]]*)\][^;]*?plot\s*\(\s*\\x\s*,\s*/g; let m;
+  while ((m = plotRe.exec(tikzCode)) !== null) {
+    const [expr] = extractBraceGroup(tikzCode, m.index + m[0].length); if (!expr) continue;
+    const domM = /domain\s*=\s*([+-]?\d*\.?\d+)\s*:\s*([+-]?\d*\.?\d+)/.exec(m[1]);
+    const d1 = domM ? parseFloat(domM[1]) : xmin, d2 = domM ? parseFloat(domM[2]) : xmax;
+    const segs = []; let curSeg = [], prevY = null;
+    for (let i = 0; i <= 220; i++) {
+      const xv = d1 + (d2 - d1) * (i / 220.0);
+      try {
+        const yv = Number(evalTikzExpr(expr, xv));
+        if (!Number.isFinite(yv) || Math.abs(yv) > Math.max(Math.abs(ymin), Math.abs(ymax)) * 8) throw new Error();
+        if (prevY !== null && Math.abs(yv - prevY) > spanY * 2.5) { if (curSeg.length > 1) segs.push(curSeg); curSeg = []; }
+        const [px, py] = pt(xv, yv); curSeg.push(`${px.toFixed(1)},${py.toFixed(1)}`); prevY = yv;
+      } catch (_) { if (curSeg.length > 1) segs.push(curSeg); curSeg = []; prevY = null; }
+    }
+    if (curSeg.length > 1) segs.push(curSeg);
+    for (const seg of segs) curveElems.push(`<polyline points="${seg.join(' ')}" fill="none" stroke="#1D4ED8" stroke-width="2.2" stroke-linejoin="round"/>`);
+  }
+  const [cx0, cy0] = pt(xmin, ymax);
+  return `<svg class="tikz-svg" viewBox="0 0 ${W} ${H}"><defs><marker id="ax_${uid}" markerWidth="8" markerHeight="8" refX="6.5" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 L1.5,3 Z" fill="#0F172A"/></marker><clipPath id="clip_${uid}"><rect x="${cx0.toFixed(1)}" y="${cy0.toFixed(1)}" width="${usedW.toFixed(1)}" height="${usedH.toFixed(1)}"/></clipPath></defs>${elems.join('')}<g clip-path="url(#clip_${uid})">${curveElems.join('')}</g></svg>`;
+}
+function renderTikzBlock(tikzCode) {
+  return (tikzCode.includes('\\tkzTabInit') ? renderTkzTabHtml(tikzCode) : null)
+    || renderSimpleTikzPlotSvg(tikzCode)
+    || '<div class="tikz-fallback">⚠️ Hình vẽ TikZ phức tạp</div>';
+}
+function unwrapMacro(text, macroName, argIndexToKeep = 0, numArgs = 1) {
+  const re = new RegExp('\\\\' + macroName + '\\b', 'g');
+  let out = '', pos = 0, m;
+  while ((m = re.exec(text)) !== null) {
+    if (m.index < pos) continue;
+    out += text.slice(pos, m.index);
+    let cur = m.index + m[0].length; [, cur] = extractBracketGroup(text, cur);
+    const args = []; let ok = true;
+    for (let k = 0; k < numArgs; k++) { let g; [g, cur] = extractBraceGroup(text, cur); if (g === null) { ok = false; break; } args.push(g); }
+    if (ok) { out += args[argIndexToKeep]; pos = cur; re.lastIndex = pos; }
+    else { out += m[0]; pos = m.index + m[0].length; }
+  }
+  return out + text.slice(pos);
+}
+function parseExQuestions(rawText) {
+  const questions = [];
+  const cleaned = rawText.replace(/(^|[^\\])%.*/gm, '$1');
+  const exRe = /\\begin\{ex\}([\s\S]*?)\\end\{ex\}/g; let m;
+  while ((m = exRe.exec(cleaned)) !== null) {
+    const block = m[1];
+    const choiceM = /\\(?:choice\*?|motcot|haicot|boncot)(?![a-zA-Z])/.exec(block);
+    if (!choiceM) continue;
+    const qText = block.slice(0, choiceM.index).trim();
+    let pos = choiceM.index + choiceM[0].length;
+    while (true) { const [optB, newPos] = extractBracketGroup(block, pos); if (optB === null) break; pos = newPos; }
+    const options = []; let correctIdx = -1;
+    for (let idx = 0; idx < 4; idx++) {
+      let opt; [opt, pos] = extractBraceGroup(block, pos); if (opt === null) break;
+      let optC = opt.trim();
+      if (/\\True\b/.test(optC)) { correctIdx = idx; optC = optC.replace(/\\True\b/g, '').trim(); }
+      options.push(optC);
+    }
+    if (options.length !== 4 || correctIdx === -1) continue;
+    let solution = '';
+    const lgM = /\\loigiai\b/.exec(block.slice(pos));
+    if (lgM) {
+      let lp = pos + lgM.index + lgM[0].length;
+      while (true) { const [lo, nlp] = extractBracketGroup(block, lp); if (lo === null) break; lp = nlp; }
+      const [solT] = extractBraceGroup(block, lp); if (solT !== null) solution = solT.trim();
+    }
+    questions.push({ question: qText, options, correct: correctIdx, solution });
+  }
+  return questions;
+}
+function latexToHtmlBody(text) {
+  if (!text) return '';
+  text = unwrapMacro(text, 'scalebox', 1, 2);
+  text = unwrapMacro(text, 'resizebox', 2, 3);
+  text = text.replace(/\\renewcommand\{.*?\}\{.*?\}/g, '').replace(/\\(centering|noindent)\b/g, '');
+  const imM = /\\immini\b/.exec(text);
+  if (imM) {
+    const before = text.slice(0, imM.index).trim();
+    let cur = imM.index + imM[0].length; [, cur] = extractBracketGroup(text, cur);
+    let leftP, rightP; [leftP, cur] = extractBraceGroup(text, cur); [rightP, cur] = extractBraceGroup(text, cur);
+    if (leftP !== null && rightP !== null) {
+      const after = text.slice(cur).trim();
+      return [before ? latexToHtmlBody(before) : '', `<div>${latexToHtmlBody(leftP)}</div>`, `<div class="center-block">${latexToHtmlBody(rightP)}</div>`, after ? latexToHtmlBody(after) : ''].join('');
+    }
+  }
+  const placeholders = {}; let phCount = 0;
+  text = text.replace(/\\begin\{tikzpicture\}[\s\S]*?\\end\{tikzpicture\}/g, (match) => {
+    const tok = `@@TIKZ_${phCount++}@@`; placeholders[tok] = renderTikzBlock(match); return tok;
+  });
+  text = escapeHtmlMathSafe(text).replace(/\\begin\{center\}/g, '<div class="center-block">').replace(/\\end\{center\}/g, '</div>').replace(/\\\\/g, '<br>');
+  for (const [tok, val] of Object.entries(placeholders)) text = text.split(tok).join(val);
+  return text;
+}
+function typesetElement(el) {
+  if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([el]).catch(() => {});
+}
+
+const SAMPLE_LATEX_DE = `\\begin{ex}
+Nghiệm của phương trình $\\dfrac{2x - 1}{3} = 5$ là
+\\choice
+{$x = 6$}
+{\\True $x = 8$}
+{$x = 7$}
+{$x = 9$}
+\\loigiai{Ta có $\\dfrac{2x - 1}{3} = 5 \\Leftrightarrow 2x - 1 = 15 \\Leftrightarrow x = 8$.}
+\\end{ex}
+
+\\begin{ex}
+Cho hàm số $y = f(x)$ có bảng biến thiên như sau:
+\\begin{center}
+\\begin{tikzpicture}
+\\tkzTabInit[lgt=1.2,espcl=2]{$x$/0.8,$f'(x)$/0.8,$f(x)$/2}{$-\\infty$,$-1$,$1$,$+\\infty$}
+\\tkzTabLine{,+,0,-,0,+,}
+\\tkzTabVar{-/$-\\infty$,+/$3$,-/$-1$,+/$+\\infty$}
+\\end{tikzpicture}
+\\end{center}
+Hàm số đạt cực đại tại điểm nào?
+\\choice
+{\\True $x = -1$}
+{$x = 1$}
+{$x = 3$}
+{$x = -2$}
+\\loigiai{Dựa vào bảng biến thiên, $f'(x)$ đổi dấu từ dương sang âm qua $x = -1$ nên hàm số đạt cực đại tại $x = -1$.}
+\\end{ex}
+
+\\begin{ex}
+Đạo hàm của hàm số $y = x^3 - 3x^2 + 2$ là
+\\choice
+{$y' = 3x^2 - 3x$}
+{\\True $y' = 3x^2 - 6x$}
+{$y' = x^2 - 6x$}
+{$y' = 3x^2 - 6x + 2$}
+\\loigiai{Áp dụng công thức $(x^n)' = n x^{n-1}$, ta có $y' = 3x^2 - 6x$.}
+\\end{ex}`;
+
+const AVATARS = ['🦊','🐼','🐱','🐶','🦁','🐸','🦄','🐙','🐝','🦋','🦖','🚀','⭐','🍀','🍓','🎈'];
+
+/* ============================================================================
+   3. FIREWORKS CANVAS FOR PODIUM CELEBRATION
+   ============================================================================ */
+class FireworksCanvas {
+  constructor(canvas) {
+    this.canvas = canvas; this.ctx = canvas.getContext('2d');
+    this.particles = []; this.raf = null; this.tick = 0;
+  }
+  start() {
+    this.stop();
+    const loop = () => {
+      const rect = this.canvas.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        if (this.canvas.width !== rect.width || this.canvas.height !== rect.height) {
+          this.canvas.width = rect.width; this.canvas.height = rect.height;
+        }
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, rect.width, rect.height);
+        if (this.tick % 28 === 0) {
+          const cx = rect.width * (0.15 + Math.random() * 0.7);
+          const cy = rect.height * (0.15 + Math.random() * 0.45);
+          const cols = ['#FACC15','#F472B6','#38BDF8','#4ADE80','#FB923C','#A78BFA'];
+          const col = cols[Math.floor(Math.random() * cols.length)];
+          for (let i = 0; i < 28; i++) {
+            const ang = (Math.PI * 2 * i) / 28 + Math.random() * 0.2;
+            const sp = 1.5 + Math.random() * 3.8;
+            this.particles.push({ x: cx, y: cy, vx: Math.cos(ang)*sp, vy: Math.sin(ang)*sp, life: 1, col, star: i % 5 === 0 });
+          }
+        }
+        this.tick++;
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx; p.y += p.vy; p.vy += 0.05; p.life -= 0.018;
+          if (p.life <= 0) { this.particles.splice(i, 1); continue; }
+          ctx.globalAlpha = p.life; ctx.fillStyle = p.col;
+          if (p.star) { ctx.font = '14px sans-serif'; ctx.fillText('★', p.x, p.y); }
+          else { ctx.beginPath(); ctx.arc(p.x, p.y, 3, 0, Math.PI * 2); ctx.fill(); }
+        }
+        ctx.globalAlpha = 1;
+      }
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  stop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; } }
+}
+
+/* ============================================================================
+   4. MODAL HELPER
+   ============================================================================ */
+let _msgCb = null;
+function showModal(title, body, isConfirm = false, onOk = null) {
+  document.getElementById('msgModalTitle').textContent = title;
+  document.getElementById('msgModalBody').textContent = body;
+  document.getElementById('msgModalCancel').classList.toggle('hidden', !isConfirm);
+  _msgCb = onOk;
+  document.getElementById('msgModal').classList.remove('hidden');
+}
+document.getElementById('msgModalOk').onclick = () => {
+  document.getElementById('msgModal').classList.add('hidden');
+  if (_msgCb) { const cb = _msgCb; _msgCb = null; cb(); }
+};
+document.getElementById('msgModalCancel').onclick = () => {
+  document.getElementById('msgModal').classList.add('hidden'); _msgCb = null;
+};
+
+/* ============================================================================
+   5. HOST MODE (TEACHER)
+   ============================================================================ */
+function startHostMode() {
+  document.getElementById('hostApp').classList.remove('hidden');
+  const audio = new AudioEngine();
+  const fw = new FireworksCanvas(document.getElementById('fireworksCanvas'));
+
+  let questions = [];
+  let config = { timePerQ: 25, basePts: 100, x2Count: 2, starCount: 1, starBonus: 200, speedBonus: true, shuffleQ: false };
+  let roomId = Math.random().toString(36).slice(2, 8).toUpperCase();
+  let sessionId = Math.random().toString(16).slice(2, 10);
+  let phase = 'setup'; // 'setup' | 'lobby' | 'playing' | 'summary'
+  let players = new Map(); // deviceId -> { id, name, avatar, conn, score, totalTime, streak, finished, answers: { [origQIdx]: { ok, power, pts, time } } }
+  let peer = null;
+  let revFontScale = 100, revImgScale = 100;
+
+  function initPeer() {
+    if (typeof Peer === 'undefined') return;
+    peer = new Peer(`itexspeed-${roomId}`);
+    peer.on('connection', (conn) => {
+      conn.on('data', (msg) => handleStudentMsg(conn, msg));
+      conn.on('close', () => {
+        for (const p of players.values()) {
+          if (p.conn === conn) p.conn = null;
+        }
+      });
+    });
+  }
+  initPeer();
+
+  function handleStudentMsg(conn, msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'join') {
+      const { deviceId, name, avatar, session } = msg;
+      if (session !== sessionId) {
+        conn.send({ type: 'reject', reason: 'Mã QR này đã hết hạn. Hãy quét lại mã QR mới!' }); return;
+      }
+      if (players.has(deviceId)) {
+        conn.send({ type: 'reject', reason: 'Bạn đã tham gia hoặc thoát khỏi phòng chơi! Mỗi học sinh chỉ được chơi 1 lần.' }); return;
+      }
+      if (phase !== 'lobby') {
+        conn.send({ type: 'reject', reason: 'Trò chơi đã bắt đầu hoặc đã kết thúc!' }); return;
+      }
+      const cleanName = String(name || 'Học sinh').trim().slice(0, 24);
+      const p = {
+        id: deviceId, name: cleanName, avatar: avatar || '🦊', conn,
+        score: 0, totalTime: 0, streak: 0, finished: false, answers: {}
+      };
+      players.set(deviceId, p);
+      conn.send({ type: 'joined', ok: true });
+      audio.playJoin();
+      renderLobbyPlayers();
+    } else if (msg.type === 'answer') {
+      const p = players.get(msg.deviceId);
+      if (!p || phase !== 'playing') return;
+      const { qIdx, ok, power, pts, timeSpent } = msg;
+      if (p.answers[qIdx]) return;
+      p.answers[qIdx] = { ok: Boolean(ok), power: power || null, pts: Number(pts) || 0, time: Number(timeSpent) || 0 };
+      p.score += p.answers[qIdx].pts;
+      p.totalTime = Number((p.totalTime + p.answers[qIdx].time).toFixed(2));
+      p.streak = ok ? (p.streak + 1) : 0;
+      if (Object.keys(p.answers).length >= questions.length) p.finished = true;
+      renderLiveLeaderboard();
+    } else if (msg.type === 'finish') {
+      const p = players.get(msg.deviceId);
+      if (p) { p.finished = true; renderLiveLeaderboard(); }
+    }
+  }
+
+  function showHostScreen(name) {
+    ['setupPage', 'lobbyPage', 'arenaPage', 'summaryPage'].forEach(id => {
+      document.getElementById(id).classList.toggle('hidden', id !== name);
+    });
+    if (name !== 'summaryPage') fw.stop();
+  }
+
+  // ---- Setup Page Events ----
+  const editor = document.getElementById('latexEditor');
+  function updateQCount() {
+    const qs = parseExQuestions(editor.value);
+    const lbl = document.getElementById('lblQCount');
+    if (qs.length) { lbl.textContent = `✅ Đã nhận diện hợp lệ: ${qs.length} câu hỏi.`; lbl.style.color = '#15803D'; }
+    else { lbl.textContent = 'Chưa nhận diện được câu hỏi hợp lệ nào.'; lbl.style.color = '#DC2626'; }
+  }
+  editor.addEventListener('input', updateQCount);
+  document.getElementById('btnOpenTex').onclick = () => document.getElementById('fileTexInput').click();
+  document.getElementById('fileTexInput').onchange = (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader(); r.onload = () => { editor.value = r.result; updateQCount(); };
+    r.readAsText(f, 'UTF-8'); e.target.value = '';
+  };
+  document.getElementById('btnInsertSample').onclick = () => { editor.value = SAMPLE_LATEX_DE; updateQCount(); };
+
+  document.getElementById('btnCreateGame').onclick = () => {
+    const qs = parseExQuestions(editor.value);
+    if (!qs.length) { showModal('Thiếu câu hỏi', 'Vui lòng nhập ít nhất 1 câu hỏi LaTeX hợp lệ (hoặc bấm "📝 Đề mẫu").'); return; }
+    questions = qs.map((q, idx) => ({
+      idx, ...q,
+      q_html: latexToHtmlBody(q.question),
+      opts_html: q.options.map(o => latexToHtmlBody(o)),
+      sol_html: q.solution ? latexToHtmlBody(q.solution) : ''
+    }));
+    config = {
+      timePerQ: Math.max(5, parseInt(document.getElementById('inTimePerQ').value, 10) || 25),
+      basePts: Math.max(10, parseInt(document.getElementById('inBasePts').value, 10) || 100),
+      x2Count: Math.max(0, parseInt(document.getElementById('inX2Count').value, 10) || 0),
+      starCount: Math.max(0, parseInt(document.getElementById('inStarCount').value, 10) || 0),
+      starBonus: Math.max(50, parseInt(document.getElementById('inStarBonus').value, 10) || 200),
+      speedBonus: document.getElementById('chkSpeedBonus').checked,
+      shuffleQ: document.getElementById('chkShuffleQ').checked
+    };
+    sessionId = Math.random().toString(16).slice(2, 10);
+    players.clear();
+    phase = 'lobby';
+    openLobby();
+  };
+
+  function openLobby() {
+    showHostScreen('lobbyPage');
+    document.getElementById('lobbyRoomCode').textContent = `MÃ PHÒNG: ${roomId}`;
+    document.getElementById('arenaRoomCode').textContent = `MÃ PHÒNG: ${roomId}`;
+    const base = location.protocol === 'file:' ? 'https://YOUR_USERNAME.github.io/YOUR_REPO/index.html' : `${location.origin}${location.pathname}`;
+    const joinUrl = `${base}?role=phone&room=${roomId}&s=${sessionId}`;
+    const qrBox = document.getElementById('lobbyQrBox');
+    qrBox.innerHTML = '';
+    if (typeof QRCode !== 'undefined') {
+      new QRCode(qrBox, { text: joinUrl, width: 220, height: 220, colorDark: '#1E1B4B', colorLight: '#FFFFFF' });
+    }
+    document.getElementById('lobbyFileWarn').classList.toggle('hidden', location.protocol !== 'file:');
+    document.getElementById('lobbyInfoText').innerHTML =
+      `📋 <b>${questions.length} câu</b> • ⏱ <b>${config.timePerQ}s/câu</b> • 🎯 <b>${config.basePts}đ/câu</b><br>⚡ x2: <b>${config.x2Count} lượt</b> • ⭐ Ngôi sao: <b>${config.starCount} lượt (+${config.starBonus}đ)</b>`;
+    renderLobbyPlayers();
+    audio.startBgm('lobby');
+    syncMusicButtons();
+  }
+
+  function renderLobbyPlayers() {
+    document.getElementById('lobbyPlayerCount').textContent = `${players.size} học sinh`;
+    const grid = document.getElementById('lobbyPlayersGrid');
+    grid.innerHTML = [...players.values()].map(p =>
+      `<div class="player-chip"><span class="av">${p.avatar}</span><span>${escapeHtmlMathSafe(p.name)}</span></div>`
+    ).join('');
+  }
+
+  function syncMusicButtons() {
+    const txt = audio.enabled ? '🎵 Nhạc: Bật' : '🔇 Nhạc: Tắt';
+    document.getElementById('btnLobbyMusic').textContent = txt;
+    document.getElementById('btnArenaMusic').textContent = txt;
+  }
+  document.getElementById('btnLobbyMusic').onclick = () => { audio.toggle(); syncMusicButtons(); };
+  document.getElementById('btnArenaMusic').onclick = () => { audio.toggle(); syncMusicButtons(); };
+  document.getElementById('btnLobbyBack').onclick = () => {
+    phase = 'setup'; audio.stopBgm(); showHostScreen('setupPage');
+  };
+
+  // ---- Start Match ----
+  document.getElementById('btnStartMatch').onclick = () => {
+    if (players.size === 0) {
+      showModal('Chưa có học sinh', 'Chưa có học sinh nào tham gia phòng chơi. Bạn vẫn muốn bắt đầu?', true, beginMatch);
+      return;
+    }
+    beginMatch();
+  };
+
+  function beginMatch() {
+    phase = 'playing';
+    showHostScreen('arenaPage');
+    audio.startBgm('arena');
+    syncMusicButtons();
+    const payload = {
+      type: 'start',
+      config,
+      questions: questions.map(q => ({ idx: q.idx, q_html: q.q_html, opts_html: q.opts_html, correct: q.correct }))
+    };
+    for (const p of players.values()) {
+      if (p.conn && p.conn.open) { try { p.conn.send(payload); } catch (e) {} }
+    }
+    renderLiveLeaderboard();
+  }
+
+  function getSortedPlayers() {
+    return [...players.values()].sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      return a.totalTime - b.totalTime;
+    });
+  }
+
+  function renderLiveLeaderboard() {
+    const sorted = getSortedPlayers();
+    let totalOk = 0, totalErr = 0, finishedCnt = 0;
+    for (const p of sorted) {
+      if (p.finished) finishedCnt++;
+      for (const a of Object.values(p.answers)) { if (a.ok) totalOk++; else totalErr++; }
+    }
+    document.getElementById('arenaFinishedCount').textContent = `Hoàn thành: ${finishedCnt}/${sorted.length}`;
+    const totalAns = totalOk + totalErr;
+    const okPct = totalAns ? Math.round((totalOk / totalAns) * 100) : 0;
+    const errPct = totalAns ? (100 - okPct) : 0;
+    const okBar = document.getElementById('accCorrectBar');
+    const errBar = document.getElementById('accWrongBar');
+    okBar.style.width = okPct + '%'; okBar.textContent = totalOk ? totalOk : '';
+    errBar.style.width = errPct + '%'; errBar.textContent = totalErr ? totalErr : '';
+    document.getElementById('accPctBadge').textContent = `${okPct}% đúng`;
+
+    const listEl = document.getElementById('lbList');
+    listEl.innerHTML = sorted.map((p, i) => {
+      const rank = i + 1;
+      const ansArr = Object.values(p.answers);
+      const pOk = ansArr.filter(a => a.ok).length;
+      const pErr = ansArr.length - pOk;
+      const wOk = (pOk / Math.max(1, questions.length)) * 100;
+      const wErr = (pErr / Math.max(1, questions.length)) * 100;
+      const streakTxt = p.streak >= 2 ? ` 🔥${p.streak}` : '';
+      const rCls = rank <= 3 ? ` rank-${rank}` : '';
+      const medal = rank === 1 ? '🥇' : (rank === 2 ? '🥈' : (rank === 3 ? '🥉' : rank));
+      return `<div class="lb-row${rCls}">
+        <div class="lb-rank">${medal}</div>
+        <div class="lb-name"><span style="font-size:22px;">${p.avatar}</span><span class="txt">${escapeHtmlMathSafe(p.name)}</span></div>
+        <div class="lb-prog-bar">
+          <div class="lb-prog-ok" style="width:${wOk}%"></div>
+          <div class="lb-prog-err" style="width:${wErr}%"></div>
+          <div class="lb-prog-txt">${ansArr.length}/${questions.length} câu${streakTxt}</div>
+        </div>
+        <div class="lb-time">⏱ ${p.totalTime.toFixed(1)}s</div>
+        <div class="lb-score">${p.score}</div>
+      </div>`;
+    }).join('');
+  }
+
+  document.getElementById('btnFullscreen').onclick = () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+    else document.exitFullscreen().catch(() => {});
+  };
+
+  document.getElementById('btnEndGameEarly').onclick = () => {
+    showModal('Kết thúc trò chơi', 'Chốt kết quả ngay bây giờ và chuyển sang màn hình Vinh danh Top 3?', true, showSummaryScreen);
+  };
+
+  // ---- Summary, Podium & Matrix ----
+  function showSummaryScreen() {
+    phase = 'summary';
+    audio.stopBgm();
+    audio.playFanfare();
+    for (const p of players.values()) {
+      if (p.conn && p.conn.open) { try { p.conn.send({ type: 'end_game' }); } catch (e) {} }
+    }
+    showHostScreen('summaryPage');
+    fw.start();
+
+    const sorted = getSortedPlayers();
+    // Podium (Order: 2nd, 1st, 3rd)
+    const podiumOrder = [
+      { idx: 1, cls: 'p2', label: '2' },
+      { idx: 0, cls: 'p1', label: '1' },
+      { idx: 2, cls: 'p3', label: '3' }
+    ];
+    document.getElementById('podiumStage').innerHTML = podiumOrder.map(slot => {
+      const p = sorted[slot.idx];
+      if (!p) return `<div class="podium-slot"><div class="podium-block ${slot.cls}">${slot.label}</div></div>`;
+      return `<div class="podium-slot">
+        <div class="podium-av">${p.avatar}</div>
+        <div class="podium-name">${escapeHtmlMathSafe(p.name)}</div>
+        <div class="podium-pts">${p.score}đ • ${p.totalTime.toFixed(1)}s</div>
+        <div class="podium-block ${slot.cls}">${slot.label}</div>
+      </div>`;
+    }).join('');
+
+    // Matrix Header
+    const qStats = questions.map((q, qi) => {
+      let ok = 0, total = 0;
+      for (const p of sorted) { if (p.answers[qi]) { total++; if (p.answers[qi].ok) ok++; } }
+      return total ? Math.round((ok / total) * 100) : 0;
+    });
+    document.getElementById('matrixHead').innerHTML = `<tr>
+      <th>#</th>
+      <th class="left">Học sinh</th>
+      <th>Điểm</th>
+      <th>Thời gian</th>
+      ${questions.map((q, qi) => `<th><button class="q-col-btn${qStats[qi] < 50 ? ' hard' : ''}" data-qidx="${qi}"><span>Q${qi + 1}</span><span class="q-col-pct">${qStats[qi]}%</span></button></th>`).join('')}
+    </tr>`;
+
+    document.querySelectorAll('.q-col-btn').forEach(btn => {
+      btn.onclick = () => openReviewModal(parseInt(btn.dataset.qidx, 10));
+    });
+
+    // Matrix Body
+    document.getElementById('matrixBody').innerHTML = sorted.map((p, rank) => {
+      const cells = questions.map((q, qi) => {
+        const a = p.answers[qi];
+        if (!a) return `<td><span class="cell-badge cell-none">—</span></td>`;
+        const pw = a.power === 'x2' ? '<span class="pw-tag">x2</span>' : (a.power === 'star' ? '<span class="pw-tag">⭐</span>' : '');
+        return `<td><span class="cell-badge ${a.ok ? 'cell-ok' : 'cell-err'}">${a.ok ? '✓' : '✕'}${pw}</span></td>`;
+      }).join('');
+      return `<tr>
+        <td><b>${rank + 1}</b></td>
+        <td class="left"><b>${p.avatar} ${escapeHtmlMathSafe(p.name)}</b></td>
+        <td style="color:#4ADE80; font-weight:900;">${p.score}</td>
+        <td style="color:#CBD5E1;">${p.totalTime.toFixed(1)}s</td>
+        ${cells}
+      </tr>`;
+    }).join('');
+  }
+
+  function openReviewModal(qi) {
+    const q = questions[qi]; if (!q) return;
+    const letters = ['A', 'B', 'C', 'D'];
+    document.getElementById('reviewModalTitle').textContent = `📖 Chữa Câu ${qi + 1} (Đáp án đúng: ${letters[q.correct]})`;
+    const optsHtml = q.opts_html.map((oh, i) =>
+      `<div class="review-opt${i === q.correct ? ' correct' : ''}"><b>${letters[i]}.</b> <div>${oh}</div></div>`
+    ).join('');
+    const body = document.getElementById('reviewBody');
+    body.innerHTML = `<div style="font-weight:700; margin-bottom:10px;">${q.q_html}</div>${optsHtml}
+      <div class="review-sol-box"><b>💡 Lời giải chi tiết:</b><div style="margin-top:6px;">${q.sol_html || '<i>Câu hỏi này chưa có lời giải.</i>'}</div></div>`;
+    document.getElementById('reviewModal').classList.remove('hidden');
+    typesetElement(body);
+  }
+  document.getElementById('btnCloseReview').onclick = () => document.getElementById('reviewModal').classList.add('hidden');
+
+  function applyRevZoom() {
+    document.getElementById('lblRevFontVal').textContent = revFontScale + '%';
+    document.getElementById('lblRevImgVal').textContent = revImgScale + '%';
+    const r = document.documentElement.style;
+    r.setProperty('--sol-font-size', (20 * revFontScale / 100).toFixed(1) + 'px');
+    r.setProperty('--sol-img-h', (168 * revImgScale / 100).toFixed(0) + 'px');
+    r.setProperty('--sol-img-scale', (revImgScale / 100).toFixed(2));
+  }
+  document.getElementById('btnRevFontDec').onclick = () => { revFontScale = Math.max(60, revFontScale - 10); applyRevZoom(); };
+  document.getElementById('btnRevFontInc').onclick = () => { revFontScale = Math.min(180, revFontScale + 10); applyRevZoom(); };
+  document.getElementById('btnRevImgDec').onclick = () => { revImgScale = Math.max(50, revImgScale - 10); applyRevZoom(); };
+  document.getElementById('btnRevImgInc').onclick = () => { revImgScale = Math.min(200, revImgScale + 10); applyRevZoom(); };
+
+  document.getElementById('btnExportExcel').onclick = () => {
+    if (typeof XLSX === 'undefined') return;
+    const sorted = getSortedPlayers();
+    const header = ['Hạng', 'Họ tên', 'Tổng điểm', 'Tổng thời gian (s)', ...questions.map((_, i) => `Câu ${i + 1}`)];
+    const rows = sorted.map((p, idx) => [
+      idx + 1, p.name, p.score, p.totalTime,
+      ...questions.map((_, qi) => {
+        const a = p.answers[qi]; if (!a) return '';
+        const pw = a.power === 'x2' ? ' [x2]' : (a.power === 'star' ? ' [⭐]' : '');
+        return (a.ok ? 'Đúng' : 'Sai') + pw;
+      })
+    ]);
+    const ws = XLSX.utils.aoa_to_sheet([header, ...rows]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'KetQua_iTeX_Speed');
+    XLSX.writeFile(wb, `iTeX_Speed_${roomId}.xlsx`);
+  };
+
+  document.getElementById('btnExitGame').onclick = () => {
+    phase = 'setup'; fw.stop(); audio.stopBgm(); showHostScreen('setupPage');
+  };
+
+  showHostScreen('setupPage');
+}
+
+/* ============================================================================
+   6. PHONE STUDENT MODE (?role=phone)
+   ============================================================================ */
+function startPhoneMode(params) {
+  document.getElementById('phoneApp').classList.remove('hidden');
+  const room = (params.get('room') || '').toUpperCase();
+  const session = params.get('s') || '';
+  const audio = new AudioEngine();
+
+  let devId = localStorage.getItem('itex_speed_dev_id');
+  if (!devId) { devId = 'st_' + Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('itex_speed_dev_id', devId); }
+
+  const lockKey = `itex_speed_played_${room}_${session}`;
+  function showErr(title, msg) {
+    document.getElementById('errTitle').textContent = title;
+    document.getElementById('errMsg').textContent = msg;
+    document.getElementById('errOverlay').style.display = 'flex';
+  }
+  if (localStorage.getItem(lockKey) === '1') {
+    showErr('Không thể vào lại', 'Bạn đã tham gia hoặc thoát khỏi phòng chơi này rồi! Mỗi học sinh chỉ được chơi 1 lần.');
+    return;
+  }
+
+  let selectedAv = AVATARS[0];
+  const avGrid = document.getElementById('pAvatarGrid');
+  avGrid.innerHTML = AVATARS.map((av, i) => `<button class="av-btn${i === 0 ? ' selected' : ''}" data-av="${av}">${av}</button>`).join('');
+  avGrid.querySelectorAll('.av-btn').forEach(b => {
+    b.onclick = () => {
+      avGrid.querySelectorAll('.av-btn').forEach(x => x.classList.remove('selected'));
+      b.classList.add('selected'); selectedAv = b.dataset.av;
+    };
+  });
+
+  let conn = null, cfg = null, qList = [], curIdx = 0;
+  let score = 0, totalTime = 0, correctCnt = 0;
+  let x2Left = 0, starLeft = 0, activePower = null;
+  let qTimer = null, qTimeLeft = 0, qStartTs = 0, answered = false;
+
+  function showPScreen(id) {
+    ['pJoinScreen', 'pWaitScreen', 'pPlayScreen', 'pDoneScreen'].forEach(s => {
+      document.getElementById(s).classList.toggle('hidden', s !== id);
+    });
+  }
+
+  document.getElementById('pBtnJoin').onclick = () => {
+    const name = document.getElementById('pNameInput').value.trim();
+    if (!name) { document.getElementById('pNameInput').focus(); return; }
+    document.getElementById('pBtnJoin').disabled = true;
+    document.getElementById('pBtnJoin').textContent = '⏳ Đang kết nối...';
+    const peer = new Peer();
+    peer.on('open', () => {
+      conn = peer.connect(`itexspeed-${room}`, { reliable: true });
+      conn.on('open', () => {
+        conn.send({ type: 'join', deviceId: devId, name, avatar: selectedAv, session });
+      });
+      conn.on('data', (msg) => {
+        if (msg.type === 'reject') { showErr('Từ chối tham gia', msg.reason); }
+        else if (msg.type === 'joined') {
+          localStorage.setItem(lockKey, '1');
+          document.getElementById('pWaitAv').textContent = selectedAv;
+          document.getElementById('pWaitName').textContent = name;
+          showPScreen('pWaitScreen');
+        } else if (msg.type === 'start') {
+          cfg = msg.config;
+          qList = [...msg.questions];
+          if (cfg.shuffleQ) {
+            for (let i = qList.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [qList[i], qList[j]] = [qList[j], qList[i]];
+            }
+          }
+          x2Left = cfg.x2Count; starLeft = cfg.starCount;
+          showPScreen('pPlayScreen');
+          loadStudentQuestion(0);
+        } else if (msg.type === 'end_game') {
+          finishStudentGame();
+        }
+      });
+      conn.on('close', () => {
+        if (!document.getElementById('pDoneScreen').classList.contains('hidden')) return;
+        showErr('Mất kết nối', 'Đã ngắt kết nối với phòng chơi của giáo viên.');
+      });
+    });
+    peer.on('error', () => showErr('Lỗi kết nối', 'Không tìm thấy phòng chơi. Hãy kiểm tra lại mạng!'));
+  };
+
+  function updatePowerBtns() {
+    document.getElementById('pX2Left').textContent = x2Left;
+    document.getElementById('pStarLeft').textContent = starLeft;
+    const bx = document.getElementById('pBtnX2'), bs = document.getElementById('pBtnStar');
+    bx.disabled = answered || x2Left <= 0;
+    bs.disabled = answered || starLeft <= 0;
+    bx.classList.toggle('active', activePower === 'x2');
+    bs.classList.toggle('active', activePower === 'star');
+  }
+  document.getElementById('pBtnX2').onclick = () => {
+    if (answered || x2Left <= 0) return;
+    activePower = activePower === 'x2' ? null : 'x2';
+    updatePowerBtns();
+  };
+  document.getElementById('pBtnStar').onclick = () => {
+    if (answered || starLeft <= 0) return;
+    activePower = activePower === 'star' ? null : 'star';
+    updatePowerBtns();
+  };
+
+  function loadStudentQuestion(i) {
+    if (i >= qList.length) { finishStudentGame(); return; }
+    curIdx = i; answered = false; activePower = null;
+    const q = qList[i];
+    document.getElementById('pHudQ').textContent = `Câu ${i + 1}/${qList.length}`;
+    document.getElementById('pHudScore').textContent = `🏆 ${score}đ`;
+    document.getElementById('pFeedback').classList.add('hidden');
+    document.getElementById('pQBox').innerHTML = q.q_html;
+    for (let k = 0; k < 4; k++) {
+      const btn = document.getElementById('pOpt' + k);
+      btn.disabled = false;
+      btn.className = `p-opt-btn c${k}`;
+      document.getElementById('pOptTxt' + k).innerHTML = q.opts_html[k];
+    }
+    typesetElement(document.getElementById('pPlayScreen'));
+    updatePowerBtns();
+
+    qTimeLeft = cfg.timePerQ;
+    qStartTs = performance.now();
+    const tEl = document.getElementById('pHudTimer');
+    tEl.textContent = `⏱ ${qTimeLeft}s`; tEl.className = 'p-timer';
+    clearInterval(qTimer);
+    qTimer = setInterval(() => {
+      qTimeLeft--;
+      tEl.textContent = `⏱ ${qTimeLeft}s`;
+      tEl.className = qTimeLeft <= 5 ? 'p-timer urgent' : 'p-timer';
+      if (qTimeLeft <= 0) submitAnswer(-1);
+    }, 1000);
+  }
+
+  function submitAnswer(choiceIdx) {
+    if (answered) return;
+    answered = true; clearInterval(qTimer);
+    const q = qList[curIdx];
+    const timeSpent = Math.min(cfg.timePerQ, Number(((performance.now() - qStartTs) / 1000).toFixed(2)));
+    const ok = choiceIdx === q.correct;
+    const usedPw = activePower;
+    if (usedPw === 'x2') x2Left--;
+    if (usedPw === 'star') starLeft--;
+    updatePowerBtns();
+
+    let pts = 0;
+    if (ok) {
+      correctCnt++;
+      pts = cfg.basePts;
+      if (cfg.speedBonus) pts += Math.round((Math.max(0, cfg.timePerQ - timeSpent) / cfg.timePerQ) * 50);
+      if (usedPw === 'x2') pts *= 2;
+      else if (usedPw === 'star') pts += cfg.starBonus;
+      score += pts;
+      audio.playCorrect();
+    } else {
+      audio.playWrong();
+    }
+    totalTime = Number((totalTime + timeSpent).toFixed(2));
+    document.getElementById('pHudScore').textContent = `🏆 ${score}đ`;
+
+    for (let k = 0; k < 4; k++) {
+      const btn = document.getElementById('pOpt' + k);
+      btn.disabled = true;
+      if (k === q.correct) btn.classList.add('is-correct');
+      else if (k === choiceIdx && !ok) btn.classList.add('is-wrong');
+    }
+    const fb = document.getElementById('pFeedback');
+    fb.classList.remove('hidden');
+    fb.className = 'p-feedback ' + (ok ? 'ok' : 'err');
+    fb.textContent = ok ? `🎉 Chính xác! +${pts} điểm` : (choiceIdx === -1 ? '⏰ Hết giờ! +0 điểm' : '❌ Chưa đúng! +0 điểm');
+
+    if (conn && conn.open) {
+      conn.send({ type: 'answer', deviceId: devId, qIdx: q.idx, ok, power: usedPw, pts, timeSpent });
+    }
+    setTimeout(() => loadStudentQuestion(curIdx + 1), 1300);
+  }
+
+  for (let k = 0; k < 4; k++) {
+    document.getElementById('pOpt' + k).onclick = () => submitAnswer(k);
+  }
+
+  function finishStudentGame() {
+    clearInterval(qTimer);
+    showPScreen('pDoneScreen');
+    document.getElementById('pDoneScore').textContent = `${score} điểm`;
+    document.getElementById('pDoneStats').textContent = `Đúng ${correctCnt}/${qList.length} câu • Tổng thời gian: ${totalTime.toFixed(1)}s`;
+    if (conn && conn.open) { try { conn.send({ type: 'finish', deviceId: devId }); } catch (e) {} }
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('role') === 'phone') startPhoneMode(params);
+  else startHostMode();
+});
+</script>
+</body>
+</html>
