@@ -54,19 +54,15 @@ window.MathJax = {
   button { font-family: inherit; }
   .hidden { display: none !important; }
 
-  /* Full-screen animated racing highway canvas behind dark host screens */
   #racingBgCanvas {
     position: fixed; inset: 0; width: 100%; height: 100%;
     z-index: 0; pointer-events: none; display: block;
   }
 
-  /* Skewed racing branding */
   .race-skew { transform: skewX(-8deg); display: inline-flex; align-items: center; }
   .race-unskew { transform: skewX(8deg); display: inline-flex; align-items: center; gap: 6px; }
 
-  /* =====================================================================
-     SCREEN 1: SETUP PAGE (TUNING GARAGE THEME)
-     ===================================================================== */
+  /* SCREEN 1: SETUP PAGE */
   #setupPage {
     position: relative; z-index: 2;
     width: 100%; height: 100vh; height: 100dvh;
@@ -153,9 +149,7 @@ window.MathJax = {
   #btnCreateGame:hover { filter: brightness(1.12); transform: skewX(-8deg) scale(1.03); }
   #btnCreateGame:active { transform: skewX(-8deg) scale(0.98); }
 
-  /* =====================================================================
-     DARK RACING ARENA SHELL (LOBBY, LIVE RACE, SUMMARY)
-     ===================================================================== */
+  /* DARK RACING ARENA SHELL */
   .dark-screen {
     position: relative; z-index: 2;
     width: 100%; height: 100vh; height: 100dvh;
@@ -199,9 +193,7 @@ window.MathJax = {
   .bar-btn.amber { background: rgba(255, 107, 0, 0.2); border-color: #FF6B00; color: #FDE047; }
   .bar-btn.active-toggle { background: rgba(0, 240, 255, 0.25); border-color: #00F0FF; color: #00F0FF; }
 
-  /* =====================================================================
-     SCREEN 2: LOBBY (STARTING GRID & GARAGE)
-     ===================================================================== */
+  /* SCREEN 2: LOBBY */
   .lobby-body {
     flex: 1; min-height: 0; display: flex; padding: 18px 24px; gap: 22px; overflow: hidden;
   }
@@ -270,9 +262,7 @@ window.MathJax = {
     100% { transform: translateX(0) scale(1); opacity: 1; }
   }
 
-  /* =====================================================================
-     FULLSCREEN QR ZOOM MODAL
-     ===================================================================== */
+  /* FULLSCREEN QR ZOOM MODAL */
   #qrZoomModal {
     position: fixed; inset: 0; z-index: 150;
     background: radial-gradient(circle at center, #0F172A 0%, #05070D 100%);
@@ -298,9 +288,7 @@ window.MathJax = {
     display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center;
   }
 
-  /* =====================================================================
-     COUNTDOWN LIGHTS OVERLAY (3 - 2 - 1 - GO!)
-     ===================================================================== */
+  /* COUNTDOWN LIGHTS OVERLAY */
   #countdownOverlay {
     position: fixed; inset: 0; z-index: 200;
     background: rgba(5, 8, 16, 0.88); backdrop-filter: blur(6px);
@@ -330,9 +318,7 @@ window.MathJax = {
     100% { transform: scale(1); opacity: 1; }
   }
 
-  /* =====================================================================
-     SCREEN 3: LIVE RACE TRACK (MULTI-LANE HORIZONTAL LEADERBOARD)
-     ===================================================================== */
+  /* SCREEN 3: LIVE RACE TRACK */
   .telemetry-wrap { padding: 10px 22px 6px; flex-shrink: 0; }
   .telemetry-inner {
     max-width: 1220px; margin: 0 auto;
@@ -397,7 +383,6 @@ window.MathJax = {
     padding: 0px 5px; border-radius: 4px; font-size: 10px; font-weight: 900;
   }
 
-  /* Asphalt racing lane with moving car */
   .lane-road {
     position: relative; height: 42px; border-radius: 8px; overflow: hidden;
     background: #0D121D; border: 1.5px solid rgba(148, 163, 184, 0.25);
@@ -453,9 +438,7 @@ window.MathJax = {
     text-shadow: 0 0 10px rgba(57, 255, 20, 0.35);
   }
 
-  /* =====================================================================
-     SCREEN 4: SUMMARY (GRAND PRIX PODIUM + TELEMETRY MATRIX)
-     ===================================================================== */
+  /* SCREEN 4: SUMMARY */
   #summaryPage { overflow-y: auto; }
   .podium-section {
     position: relative; min-height: 365px; flex-shrink: 0;
@@ -531,9 +514,7 @@ window.MathJax = {
     font-size: 10px; background: #FFC800; color: #090D16; border-radius: 4px; padding: 1px 4px; font-weight: 900; margin-left: 2px;
   }
 
-  /* =====================================================================
-     MODALS (QUESTION REVIEW & MESSAGE)
-     ===================================================================== */
+  /* MODALS */
   .modal-backdrop {
     position: fixed; inset: 0; background: rgba(5, 8, 16, 0.78); backdrop-filter: blur(4px);
     display: flex; align-items: center; justify-content: center; z-index: 120; padding: 16px;
@@ -577,9 +558,7 @@ window.MathJax = {
     font-size: 15px; font-weight: 900; cursor: pointer;
   }
 
-  /* =====================================================================
-     MATH / TIKZ / BBT / TABULAR RENDERING
-     ===================================================================== */
+  /* MATH / TIKZ / BBT / TABULAR */
   .center-block { display: flex; justify-content: center; align-items: center; margin: 6px 0; width: 100%; }
   .tikz-svg { height: var(--img-h); max-width: 96%; width: auto; display: block; margin: 0 auto; border-radius: 6px; background: #FFF; border: 1px solid #E2E8F0; padding: 4px; }
   .tikz-fallback { display: inline-block; background: #FEF3C7; color: #92400E; border: 1px solid #F59E0B; border-radius: 8px; padding: 6px 12px; font-size: 14px; }
@@ -601,9 +580,7 @@ window.MathJax = {
   .math-table { border-collapse: collapse; margin: 6px auto; background: #FFF; color: #0F172A; }
   .math-table td { border: 1px solid #64748B; padding: 5px 10px; }
 
-  /* =====================================================================
-     PHONE STUDENT MODE (?role=phone) — COCKPIT & GARAGE THEME
-     ===================================================================== */
+  /* PHONE STUDENT MODE */
   #phoneApp {
     position: relative; z-index: 2;
     width: 100%; height: 100vh; height: 100dvh;
@@ -659,7 +636,6 @@ window.MathJax = {
   }
   .p-btn-main:disabled { opacity: 0.72; cursor: wait; }
 
-  /* Phone Playing Screen */
   .p-play-wrap {
     flex: 1; display: flex; flex-direction: column; max-width: 560px; width: 100%;
     margin: 0 auto; padding: 8px 10px 12px; gap: 8px; overflow: hidden;
@@ -732,12 +708,9 @@ window.MathJax = {
 
 <canvas id="racingBgCanvas"></canvas>
 
-<!-- =======================================================================
-     HOST APPLICATION (TEACHER SCREEN)
-     ======================================================================= -->
+<!-- HOST APPLICATION -->
 <div id="hostApp" class="hidden">
-
-  <!-- SCREEN 1: SETUP (GARAGE) -->
+  <!-- SCREEN 1: SETUP -->
   <div id="setupPage">
     <div class="setup-header">
       <h1 class="setup-title">🏎️ iTeX Speed <span class="badge-brand">STREET RACING</span></h1>
@@ -748,7 +721,6 @@ window.MathJax = {
       </div>
     </div>
 
-    <!-- Cài đặt thời gian & điểm -->
     <div class="setup-card">
       <span class="setup-label">⏱ Thời gian/câu:</span>
       <input id="inTimePerQ" class="setup-input num-in" type="number" min="5" max="300" value="25">
@@ -768,7 +740,6 @@ window.MathJax = {
       </label>
     </div>
 
-    <!-- Cài đặt Quyền trợ giúp -->
     <div class="setup-card power-card">
       <span class="setup-label" style="color:#FFC800;">🔥 Trang bị Nitro / Trợ giúp:</span>
       <span class="setup-label">⚡ Lượt Nitro x2:</span>
@@ -790,7 +761,7 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- SCREEN 2: LOBBY (STARTING GRID) -->
+  <!-- SCREEN 2: LOBBY -->
   <div id="lobbyPage" class="dark-screen hidden">
     <div class="checkered-top"></div>
     <div class="top-bar">
@@ -823,7 +794,7 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- SCREEN 3: LIVE ARENA (MULTI-LANE RACE TRACK) -->
+  <!-- SCREEN 3: LIVE ARENA -->
   <div id="arenaPage" class="dark-screen hidden">
     <div class="checkered-top"></div>
     <div class="top-bar">
@@ -836,7 +807,6 @@ window.MathJax = {
       <button id="btnEndGameEarly" class="bar-btn danger">🏁 Phất cờ kết thúc</button>
     </div>
 
-    <!-- Racing Telemetry Accuracy Bar -->
     <div class="telemetry-wrap">
       <div class="telemetry-inner">
         <span class="tel-lbl">ĐỘ CHÍNH XÁC</span>
@@ -848,7 +818,6 @@ window.MathJax = {
       </div>
     </div>
 
-    <!-- Multi-lane Race Circuit -->
     <div class="track-container">
       <div class="track-toolbar">
         <span>🏎️ BẢNG XẾP HẠNG TRỰC TIẾP — Điểm cao xếp trên, bằng điểm thì người nhanh hơn xếp trên</span>
@@ -861,7 +830,7 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- SCREEN 4: SUMMARY (GRAND PRIX PODIUM + MATRIX) -->
+  <!-- SCREEN 4: SUMMARY -->
   <div id="summaryPage" class="dark-screen hidden">
     <div class="checkered-top"></div>
     <div class="top-bar">
@@ -905,7 +874,7 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- MODAL: REVIEW QUESTION & SOLUTION -->
+  <!-- MODAL: REVIEW QUESTION -->
   <div id="reviewModal" class="modal-backdrop hidden">
     <div class="modal-box">
       <h2 id="reviewModalTitle" class="modal-title">📖 Chữa câu hỏi</h2>
@@ -941,7 +910,7 @@ window.MathJax = {
   </div>
 </div>
 
-<!-- SHARED 3-2-1-GO COUNTDOWN OVERLAY -->
+<!-- COUNTDOWN OVERLAY -->
 <div id="countdownOverlay" class="hidden">
   <div class="gantry-lights">
     <div id="gBulb1" class="g-bulb"></div>
@@ -951,13 +920,10 @@ window.MathJax = {
   <div id="countdownText" class="countdown-text">3</div>
 </div>
 
-<!-- =======================================================================
-     PHONE STUDENT APPLICATION (?role=phone)
-     ======================================================================= -->
+<!-- PHONE STUDENT APPLICATION -->
 <div id="phoneApp" class="hidden">
   <div class="checkered-top"></div>
 
-  <!-- Step 1: Garage Selection -->
   <div id="pJoinScreen" class="p-join-wrap">
     <div class="p-brand">🏁 iTeX SPEED</div>
     <div class="p-card">
@@ -969,7 +935,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- Step 2: Waiting on Grid -->
   <div id="pWaitScreen" class="p-join-wrap center-v hidden">
     <div id="pWaitCar" style="transform:scale(1.65); margin-bottom:24px;"></div>
     <div id="pWaitName" style="font-size:24px; font-weight:900; font-style:italic; color:#FFC800;"></div>
@@ -979,7 +944,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- Step 3: Cockpit Racing -->
   <div id="pPlayScreen" class="p-play-wrap hidden">
     <div class="p-top-hud">
       <span id="pHudQ">Chặng 1/10</span>
@@ -1000,7 +964,6 @@ window.MathJax = {
     </div>
   </div>
 
-  <!-- Step 4: Crossed Finish Line -->
   <div id="pDoneScreen" class="p-join-wrap center-v hidden">
     <div style="font-size:60px;">🏁</div>
     <div style="font-size:24px; font-weight:900; font-style:italic; color:#FFC800;">ĐÃ CÁN ĐÍCH!</div>
@@ -1022,9 +985,6 @@ window.MathJax = {
 </div>
 
 <script>
-/* ============================================================================
-   0. PEERJS CONFIG (STUN SERVERS FOR CROSS-NETWORK WEBRTC)
-   ============================================================================ */
 const PEER_CONFIG = {
   config: {
     iceServers: [
@@ -1035,9 +995,6 @@ const PEER_CONFIG = {
   }
 };
 
-/* ============================================================================
-   1. 12 CUSTOM TOP-DOWN RACING CAR SVG MODELS (FACING RIGHT ->)
-   ============================================================================ */
 const RACE_CARS = [
   { id: 'viper_red',    name: 'Viper Red',      body: '#EF4444', dark: '#991B1B', stripe: '#FFFFFF', accent: '#FACC15', type: 'super' },
   { id: 'apex_cyan',    name: 'Apex Cyan',      body: '#06B6D4', dark: '#155E75', stripe: '#0F172A', accent: '#00F0FF', type: 'super' },
@@ -1053,9 +1010,7 @@ const RACE_CARS = [
   { id: 'ferrari_f1',   name: 'Scuderia F1',    body: '#DC2626', dark: '#7F1D1D', stripe: '#FACC15', accent: '#FEF08A', type: 'f1' }
 ];
 
-function getCarInfo(carId) {
-  return RACE_CARS.find(c => c.id === carId) || RACE_CARS[0];
-}
+function getCarInfo(carId) { return RACE_CARS.find(c => c.id === carId) || RACE_CARS[0]; }
 
 function getCarSvg(carId, widthPx = 68) {
   const c = getCarInfo(carId);
@@ -1064,134 +1019,77 @@ function getCarSvg(carId, widthPx = 68) {
 
   if (c.type === 'f1') {
     return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 120 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
-      <!-- Headlight cone -->
       <polygon points="108,26 120,16 120,42 108,32" fill="${c.accent}" opacity="0.22"/>
-      <!-- Tires -->
-      <rect x="18" y="4" width="24" height="10" rx="3" fill="#111827"/>
-      <rect x="18" y="44" width="24" height="10" rx="3" fill="#111827"/>
-      <rect x="78" y="6" width="21" height="9" rx="3" fill="#111827"/>
-      <rect x="78" y="43" width="21" height="9" rx="3" fill="#111827"/>
-      <!-- Rear Wing -->
+      <rect x="18" y="4" width="24" height="10" rx="3" fill="#111827"/><rect x="18" y="44" width="24" height="10" rx="3" fill="#111827"/>
+      <rect x="78" y="6" width="21" height="9" rx="3" fill="#111827"/><rect x="78" y="43" width="21" height="9" rx="3" fill="#111827"/>
       <rect x="4" y="6" width="12" height="46" rx="2" fill="${c.dark}" stroke="${c.stripe}" stroke-width="1.5"/>
-      <!-- Sidepods & body -->
       <path d="M16,20 Q42,10 66,18 L108,24 L112,29 L108,34 L66,40 Q42,48 16,38 Z" fill="${c.body}" stroke="${c.dark}" stroke-width="2"/>
-      <!-- Racing stripe -->
       <rect x="20" y="26.5" width="88" height="5" fill="${c.stripe}" opacity="0.9"/>
-      <!-- Cockpit & Helmet -->
-      <ellipse cx="52" cy="29" rx="13" ry="6.5" fill="#0F172A"/>
-      <circle cx="50" cy="29" r="5" fill="${c.accent}"/>
-      <!-- Front Wing -->
+      <ellipse cx="52" cy="29" rx="13" ry="6.5" fill="#0F172A"/><circle cx="50" cy="29" r="5" fill="${c.accent}"/>
       <path d="M98,8 L108,10 L108,48 L98,50 L96,35 L96,23 Z" fill="${c.dark}" stroke="${c.stripe}" stroke-width="1.2"/>
     </svg>`;
   }
-
   if (c.type === 'police') {
     return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 120 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
       <polygon points="106,14 120,6 120,52 106,44" fill="#38BDF8" opacity="0.22"/>
-      <!-- Wheels -->
-      <rect x="20" y="6" width="22" height="6" rx="2" fill="#0F172A"/>
-      <rect x="20" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
-      <rect x="76" y="6" width="22" height="6" rx="2" fill="#0F172A"/>
-      <rect x="76" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
-      <!-- Body -->
+      <rect x="20" y="6" width="22" height="6" rx="2" fill="#0F172A"/><rect x="20" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
+      <rect x="76" y="6" width="22" height="6" rx="2" fill="#0F172A"/><rect x="76" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
       <rect x="10" y="10" width="98" height="38" rx="10" fill="${c.body}" stroke="#475569" stroke-width="2"/>
-      <!-- White doors & roof -->
       <rect x="34" y="11" width="38" height="36" rx="4" fill="#FFFFFF"/>
-      <!-- Windshield & rear glass -->
-      <polygon points="62,15 79,17 79,41 62,43" fill="#0F172A"/>
-      <polygon points="24,17 36,15 36,43 24,41" fill="#0F172A"/>
-      <!-- Siren lightbar -->
-      <rect x="46" y="16" width="7" height="12" rx="2" fill="#FF1E56"/>
-      <rect x="46" y="30" width="7" height="12" rx="2" fill="#00F0FF"/>
-      <rect x="46" y="27" width="7" height="4" fill="#E2E8F0"/>
-      <!-- Headlights & Taillights -->
-      <rect x="105" y="14" width="4" height="9" rx="1" fill="#FEF08A"/>
-      <rect x="105" y="35" width="4" height="9" rx="1" fill="#FEF08A"/>
-      <rect x="9" y="14" width="3" height="9" fill="#FF1E56"/>
-      <rect x="9" y="35" width="3" height="9" fill="#FF1E56"/>
+      <polygon points="62,15 79,17 79,41 62,43" fill="#0F172A"/><polygon points="24,17 36,15 36,43 24,41" fill="#0F172A"/>
+      <rect x="46" y="16" width="7" height="12" rx="2" fill="#FF1E56"/><rect x="46" y="30" width="7" height="12" rx="2" fill="#00F0FF"/><rect x="46" y="27" width="7" height="4" fill="#E2E8F0"/>
+      <rect x="105" y="14" width="4" height="9" rx="1" fill="#FEF08A"/><rect x="105" y="35" width="4" height="9" rx="1" fill="#FEF08A"/>
+      <rect x="9" y="14" width="3" height="9" fill="#FF1E56"/><rect x="9" y="35" width="3" height="9" fill="#FF1E56"/>
     </svg>`;
   }
-
   if (c.type === 'cyber') {
     return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 120 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
       <polygon points="109,12 120,4 120,54 109,46" fill="${c.accent}" opacity="0.25"/>
-      <rect x="18" y="6" width="22" height="6" rx="2" fill="#090D16"/>
-      <rect x="18" y="46" width="22" height="6" rx="2" fill="#090D16"/>
-      <rect x="78" y="6" width="22" height="6" rx="2" fill="#090D16"/>
-      <rect x="78" y="46" width="22" height="6" rx="2" fill="#090D16"/>
-      <!-- Angular wedge body -->
+      <rect x="18" y="6" width="22" height="6" rx="2" fill="#090D16"/><rect x="18" y="46" width="22" height="6" rx="2" fill="#090D16"/>
+      <rect x="78" y="6" width="22" height="6" rx="2" fill="#090D16"/><rect x="78" y="46" width="22" height="6" rx="2" fill="#090D16"/>
       <polygon points="10,12 88,10 110,18 110,40 88,48 10,46" fill="${c.body}" stroke="${c.accent}" stroke-width="2"/>
-      <!-- Neon center line -->
       <line x1="12" y1="29" x2="108" y2="29" stroke="${c.accent}" stroke-width="3"/>
-      <!-- Glass canopy -->
       <polygon points="30,18 76,16 86,29 76,42 30,40" fill="#090D16" stroke="#38BDF8" stroke-width="1"/>
-      <!-- Lightbars -->
-      <rect x="107" y="15" width="3.5" height="28" fill="#00F0FF"/>
-      <rect x="9" y="14" width="3.5" height="30" fill="#FF1E56"/>
+      <rect x="107" y="15" width="3.5" height="28" fill="#00F0FF"/><rect x="9" y="14" width="3.5" height="30" fill="#FF1E56"/>
     </svg>`;
   }
-
   if (c.type === 'muscle') {
     return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 120 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
       <polygon points="108,14 120,6 120,52 108,44" fill="#FEF08A" opacity="0.2"/>
-      <rect x="18" y="6" width="22" height="6" rx="2" fill="#0F172A"/>
-      <rect x="18" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
-      <rect x="76" y="6" width="22" height="6" rx="2" fill="#0F172A"/>
-      <rect x="76" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
-      <!-- Wide boxy body -->
+      <rect x="18" y="6" width="22" height="6" rx="2" fill="#0F172A"/><rect x="18" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
+      <rect x="76" y="6" width="22" height="6" rx="2" fill="#0F172A"/><rect x="76" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
       <rect x="10" y="9" width="99" height="40" rx="8" fill="${c.body}" stroke="${c.dark}" stroke-width="2"/>
-      <!-- Twin muscle stripes -->
-      <rect x="11" y="22.5" width="97" height="4.5" fill="${c.stripe}"/>
-      <rect x="11" y="31" width="97" height="4.5" fill="${c.stripe}"/>
-      <!-- Hood blower -->
+      <rect x="11" y="22.5" width="97" height="4.5" fill="${c.stripe}"/><rect x="11" y="31" width="97" height="4.5" fill="${c.stripe}"/>
       <rect x="82" y="24" width="12" height="10" rx="2" fill="#334155" stroke="#94A3B8" stroke-width="1"/>
-      <!-- Cabin & glass -->
-      <polygon points="56,14 72,16 72,42 56,44" fill="#0F172A"/>
-      <polygon points="22,16 34,14 34,44 22,42" fill="#0F172A"/>
+      <polygon points="56,14 72,16 72,42 56,44" fill="#0F172A"/><polygon points="22,16 34,14 34,44 22,42" fill="#0F172A"/>
       <rect x="34" y="15" width="23" height="28" rx="3" fill="${c.dark}" opacity="0.65"/>
-      <!-- Lights -->
-      <rect x="106" y="13" width="4" height="9" rx="1" fill="#FEF08A"/>
-      <rect x="106" y="36" width="4" height="9" rx="1" fill="#FEF08A"/>
-      <rect x="9" y="13" width="3" height="9" fill="#FF1E56"/>
-      <rect x="9" y="36" width="3" height="9" fill="#FF1E56"/>
+      <rect x="106" y="13" width="4" height="9" rx="1" fill="#FEF08A"/><rect x="106" y="36" width="4" height="9" rx="1" fill="#FEF08A"/>
+      <rect x="9" y="13" width="3" height="9" fill="#FF1E56"/><rect x="9" y="36" width="3" height="9" fill="#FF1E56"/>
     </svg>`;
   }
-
-  // Super / JDM sporty coupe
   const wing = c.type === 'jdm'
     ? `<rect x="7" y="8" width="9" height="42" rx="2" fill="${c.dark}" stroke="${c.accent}" stroke-width="1.5"/>`
     : `<rect x="9" y="12" width="6" height="34" rx="2" fill="${c.dark}"/>`;
   return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 120 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
     <polygon points="108,15 120,6 120,52 108,43" fill="${c.accent}" opacity="0.22"/>
-    <rect x="20" y="6" width="22" height="6" rx="2" fill="#0F172A"/>
-    <rect x="20" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
-    <rect x="76" y="6" width="22" height="6" rx="2" fill="#0F172A"/>
-    <rect x="76" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
-    <!-- Sleek aerodynamic body -->
+    <rect x="20" y="6" width="22" height="6" rx="2" fill="#0F172A"/><rect x="20" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
+    <rect x="76" y="6" width="22" height="6" rx="2" fill="#0F172A"/><rect x="76" y="46" width="22" height="6" rx="2" fill="#0F172A"/>
     <path d="M12,16 Q12,10 26,10 L86,10 Q110,12 110,29 Q110,46 86,48 L26,48 Q12,48 12,42 Z" fill="${c.body}" stroke="${c.dark}" stroke-width="2"/>
-    <!-- Racing stripe -->
     <rect x="14" y="25.5" width="94" height="7" rx="1" fill="${c.stripe}" opacity="0.9"/>
-    <!-- Glass cockpit -->
     <path d="M26,17 Q46,13 78,17 Q83,29 78,41 Q46,45 26,41 Q21,29 26,17 Z" fill="#0F172A" opacity="0.92"/>
     <rect x="38" y="18" width="20" height="22" rx="4" fill="${c.body}" opacity="0.92"/>
     <rect x="44" y="18" width="8" height="22" fill="${c.stripe}" opacity="0.85"/>
-    <!-- Headlights & Spoiler -->
-    <ellipse cx="104" cy="18" rx="4" ry="3.5" fill="#FEF08A"/>
-    <ellipse cx="104" cy="40" rx="4" ry="3.5" fill="#FEF08A"/>
-    <rect x="10" y="14" width="3.5" height="8" rx="1" fill="#FF1E56"/>
-    <rect x="10" y="36" width="3.5" height="8" rx="1" fill="#FF1E56"/>
+    <ellipse cx="104" cy="18" rx="4" ry="3.5" fill="#FEF08A"/><ellipse cx="104" cy="40" rx="4" ry="3.5" fill="#FEF08A"/>
+    <rect x="10" y="14" width="3.5" height="8" rx="1" fill="#FF1E56"/><rect x="10" y="36" width="3.5" height="8" rx="1" fill="#FF1E56"/>
     ${wing}
   </svg>`;
 }
 
-/* ============================================================================
-   2. ANIMATED NIGHT RACING HIGHWAY BACKGROUND CANVAS
-   ============================================================================ */
 class RacingBackground {
   constructor(canvas) {
     this.canvas = canvas;
     this.ctx = canvas.getContext('2d');
-    this.speed = 0; // 0 = paused/setup, 0.55 = lobby cruise, 1.8 = race!, 0.9 = podium
+    this.speed = 0;
     this.offset = 0;
     this.streaks = Array.from({ length: 28 }, () => this._mkStreak(true));
     this.raf = null;
@@ -1223,68 +1121,44 @@ class RacingBackground {
       this.canvas.height = Math.round(h * dpr);
     }
     const ctx = this.ctx;
-    ctx.save();
-    ctx.scale(dpr, dpr);
+    ctx.save(); ctx.scale(dpr, dpr);
 
-    // Night skyline gradient
     const sky = ctx.createLinearGradient(0, 0, 0, h);
-    sky.addColorStop(0.0, '#050814');
-    sky.addColorStop(0.45, '#0F172A');
-    sky.addColorStop(0.54, '#1E1B4B');
-    sky.addColorStop(1.0, '#060911');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, w, h);
+    sky.addColorStop(0.0, '#050814'); sky.addColorStop(0.45, '#0F172A');
+    sky.addColorStop(0.54, '#1E1B4B'); sky.addColorStop(1.0, '#060911');
+    ctx.fillStyle = sky; ctx.fillRect(0, 0, w, h);
 
-    const hy = h * 0.50;
-    const cx = w * 0.5;
-
-    // Distant horizon neon glow
+    const hy = h * 0.50, cx = w * 0.5;
     const glow = ctx.createRadialGradient(cx, hy, 8, cx, hy, w * 0.42);
     glow.addColorStop(0, 'rgba(0, 240, 255, 0.32)');
     glow.addColorStop(0.45, 'rgba(255, 107, 0, 0.14)');
     glow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, hy - 180, w, 360);
+    ctx.fillStyle = glow; ctx.fillRect(0, hy - 180, w, 360);
 
-    // Perspective racing road surface
     ctx.beginPath();
-    ctx.moveTo(cx - w * 0.04, hy);
-    ctx.lineTo(cx + w * 0.04, hy);
-    ctx.lineTo(w * 1.15, h);
-    ctx.lineTo(-w * 0.15, h);
-    ctx.closePath();
-    ctx.fillStyle = '#0B101C';
-    ctx.fill();
+    ctx.moveTo(cx - w * 0.04, hy); ctx.lineTo(cx + w * 0.04, hy);
+    ctx.lineTo(w * 1.15, h); ctx.lineTo(-w * 0.15, h);
+    ctx.closePath(); ctx.fillStyle = '#0B101C'; ctx.fill();
 
-    // Moving perspective rumble curbs + lane lines
     this.offset = (this.offset + 0.016 * this.speed) % 1;
     const strips = 14;
     for (let i = 0; i < strips; i++) {
-      let t0 = ((i + this.offset) / strips);
-      let t1 = ((i + 1 + this.offset) / strips);
-      t0 = Math.pow(t0, 2.2);
-      t1 = Math.pow(Math.min(1, t1), 2.2);
-      const y0 = hy + (h - hy) * t0;
-      const y1 = hy + (h - hy) * t1;
-      const hw0 = w * (0.04 + 0.61 * t0);
-      const hw1 = w * (0.04 + 0.61 * t1);
-
-      // Alternating red/white rumble strips
+      let t0 = Math.pow((i + this.offset) / strips, 2.2);
+      let t1 = Math.pow(Math.min(1, (i + 1 + this.offset) / strips), 2.2);
+      const y0 = hy + (h - hy) * t0, y1 = hy + (h - hy) * t1;
+      const hw0 = w * (0.04 + 0.61 * t0), hw1 = w * (0.04 + 0.61 * t1);
       const isAlt = i % 2 === 0;
       ctx.fillStyle = isAlt ? '#FF1E56' : '#E2E8F0';
       const cw0 = Math.max(4, hw0 * 0.055), cw1 = Math.max(6, hw1 * 0.055);
-      // Left curb
       ctx.beginPath();
       ctx.moveTo(cx - hw0 - cw0, y0); ctx.lineTo(cx - hw0, y0);
       ctx.lineTo(cx - hw1, y1); ctx.lineTo(cx - hw1 - cw1, y1);
       ctx.closePath(); ctx.fill();
-      // Right curb
       ctx.beginPath();
       ctx.moveTo(cx + hw0, y0); ctx.lineTo(cx + hw0 + cw0, y0);
       ctx.lineTo(cx + hw1 + cw1, y1); ctx.lineTo(cx + hw1, y1);
       ctx.closePath(); ctx.fill();
 
-      // Center & lane dashes
       if (isAlt) {
         ctx.fillStyle = 'rgba(0, 240, 255, 0.55)';
         const dw0 = Math.max(1.5, 4 * t0), dw1 = Math.max(2, 7 * t1);
@@ -1292,7 +1166,6 @@ class RacingBackground {
         ctx.moveTo(cx - dw0, y0); ctx.lineTo(cx + dw0, y0);
         ctx.lineTo(cx + dw1, y1); ctx.lineTo(cx - dw1, y1);
         ctx.closePath(); ctx.fill();
-
         ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
         for (const f of [-0.46, 0.46]) {
           ctx.beginPath();
@@ -1303,44 +1176,39 @@ class RacingBackground {
       }
     }
 
-    // Neon tunnel speed streaks flying past edges
     for (const s of this.streaks) {
       s.z += (0.014 + 0.012 * this.speed) * (0.4 + s.z * 2.2);
       if (s.z > 1.2) Object.assign(s, this._mkStreak(false));
       const p0 = s.z, p1 = s.z + s.len;
-      const x0 = cx + s.lane * w * 0.52 * p0;
-      const y0 = hy + (h * 0.45) * p0 * (s.lane > 0 ? 0.5 : 0.5) - (1 - p0) * 40;
-      const x1 = cx + s.lane * w * 0.52 * p1;
-      const y1 = hy + (h * 0.45) * p1 * 0.5 - (1 - p1) * 40;
-      ctx.strokeStyle = s.col;
-      ctx.globalAlpha = Math.min(0.65, p0 * 0.8);
+      const x0 = cx + s.lane * w * 0.52 * p0, y0 = hy + (h * 0.45) * p0 * 0.5 - (1 - p0) * 40;
+      const x1 = cx + s.lane * w * 0.52 * p1, y1 = hy + (h * 0.45) * p1 * 0.5 - (1 - p1) * 40;
+      ctx.strokeStyle = s.col; ctx.globalAlpha = Math.min(0.65, p0 * 0.8);
       ctx.lineWidth = Math.max(1.2, p0 * 4.5);
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
     }
-    ctx.globalAlpha = 1;
-    ctx.restore();
+    ctx.globalAlpha = 1; ctx.restore();
     this.raf = requestAnimationFrame(this._loop);
   }
 }
 
 /* ============================================================================
-   3. NEED FOR SPEED STYLE SYNTHESIZED AUDIO & SFX ENGINE (WEB AUDIO API)
+   NEED FOR SPEED AUDIO + V8 ENGINE LOOP & TURBO ROAR ENGINE
    ============================================================================ */
 class RacingAudioEngine {
   constructor() {
     this.enabled = true;
     this.ctx = null;
     this.bgmTimer = null;
-    this.mode = null; // 'lobby' | 'arena'
+    this.mode = null;
     this.step = 0;
     this.noiseBuf = null;
+    this.engine = null;
   }
   _ctx() {
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) {
         this.ctx = new AC();
-        // Create reusable short noise buffer for snares, hi-hats & tire screeches
         const sr = this.ctx.sampleRate;
         const buf = this.ctx.createBuffer(1, sr * 0.6, sr);
         const d = buf.getChannelData(0);
@@ -1367,7 +1235,6 @@ class RacingAudioEngine {
     osc.connect(g); g.connect(ctx.destination);
     osc.start(now); osc.stop(now + 0.19);
   }
-
   _snare(vol = 0.12) {
     if (!this.enabled) return;
     const ctx = this._ctx(); if (!ctx || !this.noiseBuf) return;
@@ -1379,7 +1246,6 @@ class RacingAudioEngine {
     src.connect(flt); flt.connect(g); g.connect(ctx.destination);
     src.start(now); src.stop(now + 0.12);
   }
-
   _hat(vol = 0.045, dur = 0.04) {
     if (!this.enabled) return;
     const ctx = this._ctx(); if (!ctx || !this.noiseBuf) return;
@@ -1391,7 +1257,6 @@ class RacingAudioEngine {
     src.connect(flt); flt.connect(g); g.connect(ctx.destination);
     src.start(now); src.stop(now + dur + 0.01);
   }
-
   _synth(freq, dur, type = 'sawtooth', vol = 0.08, cutoff = 1200) {
     if (!this.enabled || !freq) return;
     const ctx = this._ctx(); if (!ctx) return;
@@ -1410,6 +1275,124 @@ class RacingAudioEngine {
     osc.start(now); osc.stop(now + dur + 0.02);
   }
 
+  /* ---- ĐỘNG CƠ XE Ô TÔ CHẠY NỀN (V8 ENGINE LOOP) ---- */
+  startEngineLoop(mode = 'idle') {
+    this.stopEngineLoop();
+    if (!this.enabled) return;
+    const ctx = this._ctx(); if (!ctx) return;
+
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const lfo = ctx.createOscillator();
+    const lfoGain = ctx.createGain();
+    const flt = ctx.createBiquadFilter();
+    const master = ctx.createGain();
+
+    const baseFreq = mode === 'race' ? 78 : 52;
+    osc1.type = 'sawtooth';
+    osc2.type = 'triangle';
+    osc1.frequency.value = baseFreq;
+    osc2.frequency.value = baseFreq * 1.505;
+
+    lfo.type = 'sine';
+    lfo.frequency.value = mode === 'race' ? 14 : 6;
+    lfoGain.gain.value = mode === 'race' ? 4.5 : 2.2;
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc1.frequency);
+
+    flt.type = 'lowpass';
+    flt.frequency.value = mode === 'race' ? 380 : 210;
+    flt.Q.value = 3.2;
+
+    master.gain.setValueAtTime(0.001, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(mode === 'race' ? 0.065 : 0.038, ctx.currentTime + 0.35);
+
+    osc1.connect(flt); osc2.connect(flt);
+    flt.connect(master); master.connect(ctx.destination);
+
+    osc1.start(); osc2.start(); lfo.start();
+    this.engine = { osc1, osc2, lfo, flt, master, baseFreq };
+  }
+
+  stopEngineLoop() {
+    if (!this.engine) return;
+    const { osc1, osc2, lfo, master } = this.engine;
+    const ctx = this.ctx;
+    if (ctx) {
+      const now = ctx.currentTime;
+      try {
+        master.gain.cancelScheduledValues(now);
+        master.gain.setValueAtTime(master.gain.value, now);
+        master.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        osc1.stop(now + 0.27); osc2.stop(now + 0.27); lfo.stop(now + 0.27);
+      } catch (e) {}
+    }
+    this.engine = null;
+  }
+
+  /* ---- TIẾNG GẦM RÚ TĂNG TỐC & SANG SỐ (TURBO ROAR) ---- */
+  playTurboRoar(intensity = 1.0) {
+    if (!this.enabled) return;
+    const ctx = this._ctx(); if (!ctx) return;
+    const now = ctx.currentTime;
+
+    if (this.engine) {
+      const { osc1, osc2, flt, baseFreq } = this.engine;
+      try {
+        osc1.frequency.cancelScheduledValues(now);
+        osc2.frequency.cancelScheduledValues(now);
+        flt.frequency.cancelScheduledValues(now);
+
+        const peak = baseFreq * (1.85 + 0.45 * intensity);
+        osc1.frequency.setValueAtTime(osc1.frequency.value, now);
+        osc1.frequency.exponentialRampToValueAtTime(peak, now + 0.22);
+        osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.65);
+
+        osc2.frequency.setValueAtTime(osc2.frequency.value, now);
+        osc2.frequency.exponentialRampToValueAtTime(peak * 1.5, now + 0.22);
+        osc2.frequency.exponentialRampToValueAtTime(baseFreq * 1.72, now + 0.65);
+
+        flt.frequency.setValueAtTime(flt.frequency.value, now);
+        flt.frequency.exponentialRampToValueAtTime(980, now + 0.20);
+        flt.frequency.exponentialRampToValueAtTime(380, now + 0.65);
+      } catch (e) {}
+    }
+
+    const osc = ctx.createOscillator();
+    const flt = ctx.createBiquadFilter();
+    const g = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(92, now);
+    osc.frequency.exponentialRampToValueAtTime(280 * intensity, now + 0.18);
+    osc.frequency.exponentialRampToValueAtTime(160, now + 0.36);
+    osc.frequency.exponentialRampToValueAtTime(340 * intensity, now + 0.62);
+
+    flt.type = 'lowpass';
+    flt.frequency.setValueAtTime(450, now);
+    flt.frequency.exponentialRampToValueAtTime(1400, now + 0.35);
+
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.11 * Math.min(1.3, intensity), now + 0.05);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 0.72);
+
+    osc.connect(flt); flt.connect(g); g.connect(ctx.destination);
+    osc.start(now); osc.stop(now + 0.75);
+
+    if (this.noiseBuf) {
+      const nSrc = ctx.createBufferSource(); nSrc.buffer = this.noiseBuf;
+      const nFlt = ctx.createBiquadFilter(); nFlt.type = 'bandpass';
+      nFlt.frequency.setValueAtTime(900, now);
+      nFlt.frequency.exponentialRampToValueAtTime(2800, now + 0.45);
+      nFlt.Q.value = 1.6;
+      const nGain = ctx.createGain();
+      nGain.gain.setValueAtTime(0.001, now);
+      nGain.gain.linearRampToValueAtTime(0.075, now + 0.12);
+      nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+      nSrc.connect(nFlt); nFlt.connect(nGain); nGain.connect(ctx.destination);
+      nSrc.start(now); nSrc.stop(now + 0.6);
+    }
+  }
+
   startBgm(mode) {
     this.stopBgm(false);
     this.mode = mode;
@@ -1417,7 +1400,6 @@ class RacingAudioEngine {
     if (!this.enabled) return;
 
     if (mode === 'lobby') {
-      // Underground Garage Electro-Groove (~122 BPM -> 16th = 122ms)
       const bass = [82.4,0,82.4,0, 98.0,0,82.4,0, 110.0,0,82.4,0, 73.4,0,65.4,73.4];
       const arp  = [329.6,392.0,493.9,659.3, 392.0,493.9,329.6,293.7, 329.6,440.0,523.3,659.3, 392.0,329.6,293.7,246.9];
       this.bgmTimer = setInterval(() => {
@@ -1430,8 +1412,8 @@ class RacingAudioEngine {
         if (this.step % 2 === 0) this._synth(arp[(this.step / 2) % arp.length], 0.18, 'triangle', 0.055, 2200);
         this.step++;
       }, 122);
+      this.startEngineLoop('idle');
     } else if (mode === 'arena') {
-      // High-Octane Need for Speed Pursuit / Breakbeat Synth Rock (~148 BPM -> 16th = 101ms)
       const bass = [82.4,82.4,164.8,82.4, 82.4,82.4,146.8,82.4, 98.0,98.0,196.0,98.0, 110.0,110.0,98.0,73.4];
       const lead = [
         659.3,0,659.3,0, 784.0,0,659.3,587.3, 523.3,0,587.3,0, 659.3,0,0,0,
@@ -1448,11 +1430,13 @@ class RacingAudioEngine {
         if (lead[l]) this._synth(lead[l], 0.14, 'square', 0.048, 2100);
         this.step++;
       }, 101);
+      this.startEngineLoop('race');
     }
   }
 
   stopBgm(clearMode = true) {
     if (this.bgmTimer) { clearInterval(this.bgmTimer); this.bgmTimer = null; }
+    this.stopEngineLoop();
     if (clearMode) this.mode = null;
   }
 
@@ -1484,23 +1468,12 @@ class RacingAudioEngine {
 
   playCountdownBeep(isGo = false) {
     if (!this.enabled) return;
-    const ctx = this._ctx(); if (!ctx) return;
-    const now = ctx.currentTime;
     if (!isGo) {
       this._synth(440, 0.22, 'square', 0.13, 1800);
     } else {
       this._synth(880, 0.55, 'sawtooth', 0.16, 2800);
       this._synth(1108, 0.55, 'triangle', 0.12, 3200);
-      // Turbo launch whoosh
-      const osc = ctx.createOscillator();
-      const g = ctx.createGain();
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(120, now);
-      osc.frequency.exponentialRampToValueAtTime(620, now + 0.5);
-      g.gain.setValueAtTime(0.14, now);
-      g.gain.exponentialRampToValueAtTime(0.001, now + 0.52);
-      osc.connect(g); g.connect(ctx.destination);
-      osc.start(now); osc.stop(now + 0.54);
+      this.playTurboRoar(1.25);
     }
   }
 
@@ -1520,7 +1493,7 @@ class RacingAudioEngine {
   }
 
   playCorrect() {
-    this.playPowerUp();
+    this.playTurboRoar(1.0);
     setTimeout(() => this._synth(659.3, 0.14, 'triangle', 0.16, 2600), 60);
     setTimeout(() => this._synth(987.8, 0.26, 'triangle', 0.18, 3000), 140);
   }
@@ -1529,7 +1502,6 @@ class RacingAudioEngine {
     if (!this.enabled) return;
     const ctx = this._ctx(); if (!ctx) return;
     const now = ctx.currentTime;
-    // Skid brake screech
     if (this.noiseBuf) {
       const src = ctx.createBufferSource(); src.buffer = this.noiseBuf;
       const flt = ctx.createBiquadFilter(); flt.type = 'bandpass';
@@ -1554,9 +1526,7 @@ class RacingAudioEngine {
   }
 }
 
-/* ============================================================================
-   4. LATEX / iTeX PARSER + TKZ-TAB & TIKZ RENDERER
-   ============================================================================ */
+/* LATEX / iTeX PARSER + TKZ-TAB & TIKZ RENDERER */
 function extractBraceGroup(text, startPos) {
   let i = startPos, n = text.length;
   while (i < n && /\s/.test(text[i])) i++;
@@ -1820,7 +1790,6 @@ function latexToHtmlBody(text) {
     const tok = `@@TIKZ_${phCount++}@@`; placeholders[tok] = renderTikzBlock(match); return tok;
   });
 
-  // Tabular support
   let outTab = '', pos = 0;
   const tabRe = /\\begin\{tabular\}/g; let tm;
   while ((tm = tabRe.exec(text)) !== null) {
@@ -1889,9 +1858,6 @@ Hàm số đạt cực đại tại điểm nào?
 \\loigiai{Áp dụng công thức $(x^n)' = n x^{n-1}$, ta có $y' = 3x^2 - 6x$.}
 \\end{ex}`;
 
-/* ============================================================================
-   5. FIREWORKS & CONFETTI FOR GRAND PRIX PODIUM
-   ============================================================================ */
 class FireworksCanvas {
   constructor(canvas) {
     this.canvas = canvas; this.ctx = canvas.getContext('2d');
@@ -1936,9 +1902,6 @@ class FireworksCanvas {
   stop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; } }
 }
 
-/* ============================================================================
-   6. SHARED 3-2-1-GO COUNTDOWN RUNNER
-   ============================================================================ */
 function runGantryCountdown(audio, onGo) {
   const ov = document.getElementById('countdownOverlay');
   const txt = document.getElementById('countdownText');
@@ -1960,7 +1923,6 @@ function runGantryCountdown(audio, onGo) {
     setTimeout(() => {
       txt.textContent = s.label;
       txt.className = s.go ? 'countdown-text go' : 'countdown-text';
-      // Restart animation cleanly
       void txt.offsetWidth;
       txt.style.animation = 'none';
       requestAnimationFrame(() => { txt.style.animation = ''; });
@@ -1977,9 +1939,6 @@ function runGantryCountdown(audio, onGo) {
   }, 3050);
 }
 
-/* ============================================================================
-   7. MODAL HELPER
-   ============================================================================ */
 let _msgCb = null;
 function showModal(title, body, isConfirm = false, onOk = null) {
   document.getElementById('msgModalTitle').textContent = title;
@@ -1996,9 +1955,7 @@ document.getElementById('msgModalCancel').onclick = () => {
   document.getElementById('msgModal').classList.add('hidden'); _msgCb = null;
 };
 
-/* ============================================================================
-   8. HOST MODE (TEACHER / RACE DIRECTOR)
-   ============================================================================ */
+/* HOST MODE */
 function startHostMode() {
   document.getElementById('hostApp').classList.remove('hidden');
   const bg = new RacingBackground(document.getElementById('racingBgCanvas'));
@@ -2009,13 +1966,13 @@ function startHostMode() {
   let config = { timePerQ: 25, basePts: 100, x2Count: 2, starCount: 1, starBonus: 200, speedBonus: true, shuffleQ: false };
   let roomId = Math.random().toString(36).slice(2, 8).toLowerCase();
   let sessionId = Math.random().toString(16).slice(2, 10);
-  let phase = 'setup'; // 'setup' | 'lobby' | 'countdown' | 'playing' | 'summary'
+  let phase = 'setup';
   let players = new Map();
   let peer = null;
   let idRetries = 0;
   let revFontScale = 100, revImgScale = 100;
   let onlyTop10 = false;
-  let sortMode = 'score'; // 'score' | 'progress'
+  let sortMode = 'score';
   let qrZoomOpen = false;
 
   function getJoinUrl() {
@@ -2196,6 +2153,7 @@ function startHostMode() {
       p.score += p.answers[qIdx].pts;
       p.totalTime = Number((p.totalTime + p.answers[qIdx].time).toFixed(2));
       p.streak = ok ? (p.streak + 1) : 0;
+      if (ok) audio.playTurboRoar(p.streak >= 2 ? 1.2 : 0.9);
       if (Object.keys(p.answers).length >= questions.length) p.finished = true;
       renderLiveLeaderboard();
     } else if (msg.type === 'finish') {
@@ -2215,7 +2173,6 @@ function startHostMode() {
     else if (name === 'summaryPage') bg.setSpeed(0.8);
   }
 
-  // ---- Setup Page Events ----
   const editor = document.getElementById('latexEditor');
   function updateQCount() {
     const qs = parseExQuestions(editor.value);
@@ -2300,7 +2257,6 @@ function startHostMode() {
     phase = 'setup'; closeQrZoom(); audio.stopBgm(true); showHostScreen('setupPage');
   };
 
-  // ---- Start Race with 3-2-1-GO Lights ----
   document.getElementById('btnStartMatch').onclick = () => {
     audio.unlock();
     if (players.size === 0) {
@@ -2387,7 +2343,6 @@ function startHostMode() {
       const okW = (pOk / totalQ) * 100;
       const errW = (pErr / totalQ) * 100;
       const progPct = (ansArr.length / totalQ) * 100;
-      // Car sits smoothly from 2px up to calc(100% - 86px) right at the finish line flag
       const carLeftStyle = `calc(${progPct.toFixed(1)}% - ${Math.round(progPct * 0.84)}px)`;
       const flame = (p.streak >= 2 || p.finished) ? '<div class="nitro-flame"></div>' : '';
       const streakBadge = p.streak >= 2 ? `<span class="nitro-chip">NITRO x${p.streak}</span>` : '';
@@ -2421,7 +2376,6 @@ function startHostMode() {
     showModal('Phất cờ kết thúc', 'Chốt kết quả giải đua ngay bây giờ và chuyển sang lễ Vinh danh Top 3?', true, showSummaryScreen);
   };
 
-  // ---- Summary, Grand Prix Podium & Matrix ----
   function showSummaryScreen() {
     phase = 'summary';
     audio.stopBgm(true);
@@ -2536,9 +2490,7 @@ function startHostMode() {
   showHostScreen('setupPage');
 }
 
-/* ============================================================================
-   9. PHONE STUDENT MODE (?role=phone) — GARAGE & RACING COCKPIT
-   ============================================================================ */
+/* PHONE STUDENT MODE */
 function startPhoneMode(params) {
   document.getElementById('phoneApp').classList.remove('hidden');
   const bg = new RacingBackground(document.getElementById('racingBgCanvas'));
@@ -2587,7 +2539,6 @@ function startPhoneMode(params) {
     return;
   }
 
-  // Render 12 racing cars in the garage grid
   let selectedCarId = RACE_CARS[0].id;
   const carGrid = document.getElementById('pCarGrid');
   carGrid.innerHTML = RACE_CARS.map((c, i) => `
@@ -2630,8 +2581,7 @@ function startPhoneMode(params) {
       return;
     }
 
-    errored = false;
-    joined = false;
+    errored = false; joined = false;
     if (activePeer) { try { activePeer.destroy(); } catch (e) {} activePeer = null; }
     clearTimeout(connectTimeout);
 
@@ -2727,13 +2677,13 @@ function startPhoneMode(params) {
   document.getElementById('pBtnX2').onclick = () => {
     if (answered || x2Left <= 0) return;
     activePower = activePower === 'x2' ? null : 'x2';
-    if (activePower) audio.playPowerUp();
+    if (activePower) audio.playTurboRoar(1.1);
     updatePowerBtns();
   };
   document.getElementById('pBtnStar').onclick = () => {
     if (answered || starLeft <= 0) return;
     activePower = activePower === 'star' ? null : 'star';
-    if (activePower) audio.playPowerUp();
+    if (activePower) audio.playTurboRoar(1.1);
     updatePowerBtns();
   };
 
