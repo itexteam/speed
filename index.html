@@ -62,16 +62,8 @@ window.MathJax = {
   .race-skew { transform: skewX(-8deg); display: inline-flex; align-items: center; }
   .race-unskew { transform: skewX(8deg); display: inline-flex; align-items: center; gap: 6px; }
 
-  /* ===== NÂNG CẤP HIỆU ỨNG HÌNH ẢNH ===== */
-  .screen-shake {
-    animation: shakeHard 0.28s cubic-bezier(.36,.07,.19,.97) both;
-  }
-  @keyframes shakeHard {
-    10%, 90% { transform: translate3d(-2px, 1px, 0); }
-    20%, 80% { transform: translate3d(3px, -2px, 0); }
-    30%, 50%, 70% { transform: translate3d(-4px, 2px, 0); }
-    40%, 60% { transform: translate3d(4px, -1px, 0); }
-  }
+  /* Đã tắt hiệu ứng rung màn hình để nhìn dễ chịu hơn */
+  .screen-shake { animation: none !important; }
 
   /* SCREEN 1: SETUP PAGE */
   #setupPage {
@@ -417,7 +409,7 @@ window.MathJax = {
   }
 
   .lane-road {
-    position: relative; height: 42px; border-radius: 8px; overflow: hidden;
+    position: relative; height: 44px; border-radius: 8px; overflow: hidden;
     background: linear-gradient(180deg, #090D16 0%, #111827 50%, #090D16 100%);
     border: 1.5px solid rgba(148, 163, 184, 0.25);
     box-shadow: inset 0 2px 10px rgba(0,0,0,0.85), inset 0 -2px 6px rgba(0,240,255,0.08);
@@ -451,7 +443,7 @@ window.MathJax = {
   }
   .lane-car-wrap {
     position: absolute; top: 50%; transform: translateY(-50%);
-    width: 68px; height: 34px; display: flex; align-items: center; justify-content: center;
+    width: 72px; height: 36px; display: flex; align-items: center; justify-content: center;
     transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 3;
   }
@@ -970,7 +962,7 @@ window.MathJax = {
     <div class="p-card">
       <div style="text-align:center; font-weight:900; font-size:14px; color:#00F0FF;">NHẬP TÊN TAY ĐUA</div>
       <input id="pNameInput" class="p-input" type="text" maxlength="24" placeholder="Ví dụ: Nguyễn Minh Anh">
-      <div style="text-align:center; font-weight:900; font-size:13px; color:#FFC800;">CHỌN SIÊU XE TRONG GARA</div>
+      <div style="text-align:center; font-weight:900; font-size:13px; color:#FFC800;">CHỌN SIÊU XE TRONG GARA (18 XE)</div>
       <div id="pCarGrid" class="garage-grid"></div>
       <button id="pBtnJoin" class="p-btn-main">🚗 VÀO VẠCH XUẤT PHÁT</button>
     </div>
@@ -1048,7 +1040,13 @@ const RACE_CARS = [
   { id: 'sakura_pink',  name: 'Sakura Drift',   body: '#EC4899', dark: '#831843', stripe: '#FFFFFF', accent: '#F9A8D4', type: 'jdm' },
   { id: 'ghost_white',  name: 'Tornado GT',     body: '#F1F5F9', dark: '#64748B', stripe: '#EF4444', accent: '#00F0FF', type: 'muscle' },
   { id: 'stealth_ev',   name: 'Stealth X',      body: '#334155', dark: '#0F172A', stripe: '#00F0FF', accent: '#00F0FF', type: 'cyber' },
-  { id: 'ferrari_f1',   name: 'Scuderia F1',    body: '#DC2626', dark: '#7F1D1D', stripe: '#FACC15', accent: '#FEF08A', type: 'f1' }
+  { id: 'ferrari_f1',   name: 'Scuderia F1',    body: '#DC2626', dark: '#7F1D1D', stripe: '#FACC15', accent: '#FEF08A', type: 'f1' },
+  { id: 'bugatti_noir', name: 'Bugatti Noir',   body: '#1E293B', dark: '#020617', stripe: '#38BDF8', accent: '#38BDF8', type: 'hyper' },
+  { id: 'lambo_acid',   name: 'Lambo Veneno',   body: '#A3E635', dark: '#3F6212', stripe: '#111827', accent: '#BEF264', type: 'super' },
+  { id: 'porsche_gt3',  name: 'Porsche GT3',    body: '#E2E8F0', dark: '#475569', stripe: '#F97316', accent: '#FB923C', type: 'super' },
+  { id: 'mclaren_p1',   name: 'McLaren P1',     body: '#F97316', dark: '#9A3412', stripe: '#0F172A', accent: '#FDBA74', type: 'hyper' },
+  { id: 'koenig_frost', name: 'Koenig Frost',   body: '#0EA5E9', dark: '#075985', stripe: '#FFFFFF', accent: '#7DD3FC', type: 'hyper' },
+  { id: 'amg_black',    name: 'AMG GT Black',   body: '#18181B', dark: '#09090B', stripe: '#EF4444', accent: '#F43F5E', type: 'muscle' }
 ];
 
 function getCarInfo(carId) { return RACE_CARS.find(c => c.id === carId) || RACE_CARS[0]; }
@@ -1057,58 +1055,112 @@ function getCarSvg(carId, widthPx = 68) {
   const c = getCarInfo(carId);
   const hPx = Math.round(widthPx * 0.48);
   const gid = `g_${c.id}`;
-  const shadow = `filter:drop-shadow(0 0 6px ${c.accent}CC) drop-shadow(0 3px 4px rgba(0,0,0,0.75));`;
+  const shadow = `filter:drop-shadow(0 0 6px ${c.accent}99) drop-shadow(0 4px 5px rgba(0,0,0,0.85));`;
 
   const defs = `
     <defs>
+      <radialGradient id="${gid}_contact" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#000000" stop-opacity="0.72"/>
+        <stop offset="70%" stop-color="#000000" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
       <linearGradient id="${gid}_body" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="${c.accent}" stop-opacity="0.9"/>
-        <stop offset="28%" stop-color="${c.body}"/>
-        <stop offset="72%" stop-color="${c.body}"/>
-        <stop offset="100%" stop-color="${c.dark}"/>
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+        <stop offset="16%" stop-color="${c.accent}"/>
+        <stop offset="36%" stop-color="${c.body}"/>
+        <stop offset="68%" stop-color="${c.body}"/>
+        <stop offset="88%" stop-color="${c.dark}"/>
+        <stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+      <linearGradient id="${gid}_sheen" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.42"/>
+        <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+        <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
       </linearGradient>
       <linearGradient id="${gid}_glass" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.65"/>
+        <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.75"/>
+        <stop offset="28%" stop-color="#1E293B"/>
+        <stop offset="65%" stop-color="#0B1120"/>
+        <stop offset="100%" stop-color="#020617"/>
+      </linearGradient>
+      <linearGradient id="${gid}_tire" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#334155"/>
         <stop offset="45%" stop-color="#0F172A"/>
         <stop offset="100%" stop-color="#020617"/>
       </linearGradient>
       <linearGradient id="${gid}_beam" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="${c.accent}" stop-opacity="0.45"/>
+        <stop offset="0%" stop-color="#FEF9C3" stop-opacity="0.55"/>
+        <stop offset="40%" stop-color="${c.accent}" stop-opacity="0.22"/>
         <stop offset="100%" stop-color="${c.accent}" stop-opacity="0"/>
       </linearGradient>
       <radialGradient id="${gid}_under" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="${c.accent}" stop-opacity="0.42"/>
+        <stop offset="0%" stop-color="${c.accent}" stop-opacity="0.38"/>
         <stop offset="100%" stop-color="${c.accent}" stop-opacity="0"/>
       </radialGradient>
     </defs>
   `;
 
+  const wheels = `
+    <rect x="19" y="4" width="22" height="7" rx="2.5" fill="url(#${gid}_tire)" stroke="#475569" stroke-width="0.6"/>
+    <rect x="19" y="47" width="22" height="7" rx="2.5" fill="url(#${gid}_tire)" stroke="#475569" stroke-width="0.6"/>
+    <rect x="78" y="4" width="22" height="7" rx="2.5" fill="url(#${gid}_tire)" stroke="#475569" stroke-width="0.6"/>
+    <rect x="78" y="47" width="22" height="7" rx="2.5" fill="url(#${gid}_tire)" stroke="#475569" stroke-width="0.6"/>
+  `;
+
+  if (c.type === 'hyper') {
+    return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 124 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
+      ${defs}
+      <ellipse cx="60" cy="31" rx="54" ry="22" fill="url(#${gid}_contact)"/>
+      <ellipse cx="60" cy="29" rx="50" ry="20" fill="url(#${gid}_under)"/>
+      <polygon points="108,13 124,2 124,56 108,45" fill="url(#${gid}_beam)"/>
+      ${wheels}
+      <path d="M9,15 Q13,8 30,8 L84,8 Q106,10 112,24 L112,34 Q106,48 84,50 L30,50 Q13,50 9,43 Z" fill="url(#${gid}_body)" stroke="#0F172A" stroke-width="1.6"/>
+      <path d="M36,10 Q52,14 68,11 L66,15 Q52,17 36,14 Z" fill="#0B1120" opacity="0.75"/>
+      <path d="M36,48 Q52,44 68,47 L66,43 Q52,41 36,44 Z" fill="#0B1120" opacity="0.75"/>
+      <rect x="12" y="26" width="98" height="6" rx="1" fill="${c.stripe}" opacity="0.92"/>
+      <path d="M22,12 L94,12 L90,22 L22,22 Z" fill="url(#${gid}_sheen)"/>
+      <path d="M26,18 Q54,11 84,18 Q90,29 84,40 Q54,47 26,40 Q19,29 26,18 Z" fill="url(#${gid}_glass)" stroke="#38BDF8" stroke-width="0.9"/>
+      <polygon points="48,14 60,14 50,44 40,44" fill="#FFFFFF" opacity="0.16"/>
+      <rect x="40" y="19" width="22" height="20" rx="5" fill="#0F172A" stroke="${c.accent}" stroke-width="0.8"/>
+      <rect x="44" y="27" width="14" height="4" rx="1" fill="${c.accent}" opacity="0.8"/>
+      <path d="M101,14 Q108,16 109,21 L101,20 Z" fill="#FEF9C3"/>
+      <path d="M101,44 Q108,42 109,37 L101,38 Z" fill="#FEF9C3"/>
+      <rect x="8" y="13" width="3.5" height="9" rx="1" fill="#FF1E56"/>
+      <rect x="8" y="36" width="3.5" height="9" rx="1" fill="#FF1E56"/>
+      <rect x="6" y="7" width="8" height="44" rx="2" fill="#090D16" stroke="${c.accent}" stroke-width="1.4"/>
+      <rect x="7" y="19" width="6" height="20" fill="${c.dark}" opacity="0.9"/>
+    </svg>`;
+  }
+
   if (c.type === 'f1') {
     return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 124 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
       ${defs}
+      <ellipse cx="60" cy="31" rx="50" ry="19" fill="url(#${gid}_contact)"/>
       <ellipse cx="60" cy="29" rx="48" ry="18" fill="url(#${gid}_under)"/>
       <polygon points="108,24 124,10 124,48 108,34" fill="url(#${gid}_beam)"/>
-      <rect x="18" y="3" width="24" height="10" rx="3" fill="#0B1120" stroke="#334155" stroke-width="1"/>
-      <rect x="18" y="45" width="24" height="10" rx="3" fill="#0B1120" stroke="#334155" stroke-width="1"/>
-      <rect x="78" y="5" width="22" height="9" rx="3" fill="#0B1120" stroke="#334155" stroke-width="1"/>
-      <rect x="78" y="44" width="22" height="9" rx="3" fill="#0B1120" stroke="#334155" stroke-width="1"/>
-      <rect x="4" y="6" width="12" height="46" rx="2" fill="${c.dark}" stroke="${c.stripe}" stroke-width="1.5"/>
-      <path d="M16,20 Q42,9 66,17 L108,24 L114,29 L108,34 L66,41 Q42,49 16,38 Z" fill="url(#${gid}_body)" stroke="${c.dark}" stroke-width="1.8"/>
+      <rect x="18" y="2" width="24" height="10" rx="3" fill="url(#${gid}_tire)" stroke="#475569" stroke-width="0.8"/>
+      <rect x="18" y="46" width="24" height="10" rx="3" fill="url(#${gid}_tire)" stroke="#475569" stroke-width="0.8"/>
+      <rect x="78" y="4" width="22" height="9" rx="3" fill="url(#${gid}_tire)" stroke="#475569" stroke-width="0.8"/>
+      <rect x="78" y="45" width="22" height="9" rx="3" fill="url(#${gid}_tire)" stroke="#475569" stroke-width="0.8"/>
+      <rect x="4" y="6" width="12" height="46" rx="2" fill="${c.dark}" stroke="${c.stripe}" stroke-width="1.4"/>
+      <path d="M16,20 Q42,9 66,17 L108,24 L114,29 L108,34 L66,41 Q42,49 16,38 Z" fill="url(#${gid}_body)" stroke="#0F172A" stroke-width="1.6"/>
       <rect x="20" y="26.5" width="88" height="5" fill="${c.stripe}" opacity="0.92"/>
       <ellipse cx="52" cy="29" rx="13" ry="6.5" fill="url(#${gid}_glass)"/>
       <circle cx="50" cy="29" r="5" fill="${c.accent}"/>
-      <circle cx="48.5" cy="27.5" r="1.6" fill="#FFFFFF" opacity="0.9"/>
+      <circle cx="48.5" cy="27.5" r="1.6" fill="#FFFFFF" opacity="0.95"/>
       <path d="M98,7 L109,9 L109,49 L98,51 L96,35 L96,23 Z" fill="${c.dark}" stroke="${c.stripe}" stroke-width="1.2"/>
     </svg>`;
   }
+
   if (c.type === 'police') {
     return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 124 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
       ${defs}
+      <ellipse cx="60" cy="31" rx="52" ry="21" fill="url(#${gid}_contact)"/>
       <ellipse cx="60" cy="29" rx="50" ry="20" fill="url(#${gid}_under)"/>
       <polygon points="106,13 124,4 124,54 106,45" fill="url(#${gid}_beam)"/>
-      <rect x="20" y="5" width="22" height="6" rx="2" fill="#0B1120"/><rect x="20" y="47" width="22" height="6" rx="2" fill="#0B1120"/>
-      <rect x="76" y="5" width="22" height="6" rx="2" fill="#0B1120"/><rect x="76" y="47" width="22" height="6" rx="2" fill="#0B1120"/>
-      <rect x="10" y="10" width="98" height="38" rx="10" fill="url(#${gid}_body)" stroke="#475569" stroke-width="1.8"/>
+      ${wheels}
+      <rect x="10" y="10" width="98" height="38" rx="10" fill="url(#${gid}_body)" stroke="#475569" stroke-width="1.6"/>
       <rect x="34" y="11" width="38" height="36" rx="4" fill="#F8FAFC"/>
       <polygon points="62,15 80,17 80,41 62,43" fill="url(#${gid}_glass)"/>
       <polygon points="23,17 36,15 36,43 23,41" fill="url(#${gid}_glass)"/>
@@ -1119,50 +1171,55 @@ function getCarSvg(carId, widthPx = 68) {
       <rect x="9" y="14" width="3.5" height="9" fill="#FF1E56"/><rect x="9" y="35" width="3.5" height="9" fill="#FF1E56"/>
     </svg>`;
   }
+
   if (c.type === 'cyber') {
     return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 124 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
       ${defs}
+      <ellipse cx="60" cy="31" rx="52" ry="20" fill="url(#${gid}_contact)"/>
       <ellipse cx="60" cy="29" rx="50" ry="19" fill="url(#${gid}_under)"/>
       <polygon points="109,12 124,3 124,55 109,46" fill="url(#${gid}_beam)"/>
-      <rect x="18" y="5" width="22" height="6" rx="2" fill="#090D16"/><rect x="18" y="47" width="22" height="6" rx="2" fill="#090D16"/>
-      <rect x="78" y="5" width="22" height="6" rx="2" fill="#090D16"/><rect x="78" y="47" width="22" height="6" rx="2" fill="#090D16"/>
-      <polygon points="10,12 88,10 110,18 110,40 88,48 10,46" fill="url(#${gid}_body)" stroke="${c.accent}" stroke-width="2"/>
-      <line x1="12" y1="29" x2="108" y2="29" stroke="${c.accent}" stroke-width="2.8" opacity="0.9"/>
+      ${wheels}
+      <polygon points="10,12 88,10 110,18 110,40 88,48 10,46" fill="url(#${gid}_body)" stroke="${c.accent}" stroke-width="1.8"/>
+      <line x1="12" y1="29" x2="108" y2="29" stroke="${c.accent}" stroke-width="2.6" opacity="0.9"/>
       <polygon points="30,18 76,16 86,29 76,42 30,40" fill="url(#${gid}_glass)" stroke="#38BDF8" stroke-width="1"/>
       <rect x="107" y="15" width="3.5" height="28" fill="#00F0FF"/><rect x="9" y="14" width="3.5" height="30" fill="#FF1E56"/>
     </svg>`;
   }
+
   if (c.type === 'muscle') {
     return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 124 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
       ${defs}
+      <ellipse cx="60" cy="31" rx="52" ry="21" fill="url(#${gid}_contact)"/>
       <ellipse cx="60" cy="29" rx="50" ry="20" fill="url(#${gid}_under)"/>
       <polygon points="108,14 124,4 124,54 108,44" fill="url(#${gid}_beam)"/>
-      <rect x="18" y="5" width="22" height="6" rx="2" fill="#0F172A"/><rect x="18" y="47" width="22" height="6" rx="2" fill="#0F172A"/>
-      <rect x="76" y="5" width="22" height="6" rx="2" fill="#0F172A"/><rect x="76" y="47" width="22" height="6" rx="2" fill="#0F172A"/>
-      <rect x="10" y="9" width="99" height="40" rx="8" fill="url(#${gid}_body)" stroke="${c.dark}" stroke-width="1.8"/>
+      ${wheels}
+      <rect x="10" y="9" width="99" height="40" rx="8" fill="url(#${gid}_body)" stroke="#0F172A" stroke-width="1.6"/>
       <rect x="11" y="22.5" width="97" height="4.5" fill="${c.stripe}"/><rect x="11" y="31" width="97" height="4.5" fill="${c.stripe}"/>
-      <rect x="82" y="24" width="12" height="10" rx="2" fill="#334155" stroke="#94A3B8" stroke-width="1"/>
+      <rect x="82" y="24" width="12" height="10" rx="2" fill="#1E293B" stroke="#94A3B8" stroke-width="1"/>
       <polygon points="56,14 72,16 72,42 56,44" fill="url(#${gid}_glass)"/><polygon points="22,16 34,14 34,44 22,42" fill="url(#${gid}_glass)"/>
-      <rect x="34" y="15" width="23" height="28" rx="3" fill="${c.dark}" opacity="0.65"/>
+      <rect x="34" y="15" width="23" height="28" rx="3" fill="${c.dark}" opacity="0.72"/>
       <rect x="106" y="13" width="4" height="9" rx="1" fill="#FEF08A"/><rect x="106" y="36" width="4" height="9" rx="1" fill="#FEF08A"/>
       <rect x="9" y="13" width="3.5" height="9" fill="#FF1E56"/><rect x="9" y="36" width="3.5" height="9" fill="#FF1E56"/>
     </svg>`;
   }
+
   const wing = c.type === 'jdm'
-    ? `<rect x="7" y="7" width="9" height="44" rx="2" fill="${c.dark}" stroke="${c.accent}" stroke-width="1.5"/>`
-    : `<rect x="9" y="12" width="6" height="34" rx="2" fill="${c.dark}"/>`;
+    ? `<rect x="7" y="7" width="9" height="44" rx="2" fill="#090D16" stroke="${c.accent}" stroke-width="1.5"/>`
+    : `<rect x="9" y="12" width="6" height="34" rx="2" fill="#090D16" stroke="${c.dark}" stroke-width="1"/>`;
   return `<svg width="${widthPx}" height="${hPx}" viewBox="0 0 124 58" style="${shadow}" xmlns="http://www.w3.org/2000/svg">
     ${defs}
+    <ellipse cx="60" cy="31" rx="52" ry="21" fill="url(#${gid}_contact)"/>
     <ellipse cx="60" cy="29" rx="50" ry="20" fill="url(#${gid}_under)"/>
     <polygon points="108,14 124,4 124,54 108,44" fill="url(#${gid}_beam)"/>
-    <rect x="20" y="5" width="22" height="6" rx="2" fill="#0F172A"/><rect x="20" y="47" width="22" height="6" rx="2" fill="#0F172A"/>
-    <rect x="76" y="5" width="22" height="6" rx="2" fill="#0F172A"/><rect x="76" y="47" width="22" height="6" rx="2" fill="#0F172A"/>
-    <path d="M12,16 Q12,10 26,10 L86,10 Q110,12 110,29 Q110,46 86,48 L26,48 Q12,48 12,42 Z" fill="url(#${gid}_body)" stroke="${c.dark}" stroke-width="1.8"/>
+    ${wheels}
+    <path d="M12,16 Q12,10 26,10 L86,10 Q110,12 110,29 Q110,46 86,48 L26,48 Q12,48 12,42 Z" fill="url(#${gid}_body)" stroke="#0F172A" stroke-width="1.6"/>
     <rect x="14" y="25.5" width="94" height="7" rx="1" fill="${c.stripe}" opacity="0.92"/>
+    <path d="M22,12 L92,12 L88,21 L22,21 Z" fill="url(#${gid}_sheen)"/>
     <path d="M26,17 Q46,13 78,17 Q83,29 78,41 Q46,45 26,41 Q21,29 26,17 Z" fill="url(#${gid}_glass)"/>
-    <rect x="38" y="18" width="20" height="22" rx="4" fill="url(#${gid}_body)" opacity="0.95"/>
+    <polygon points="46,15 57,15 48,43 38,43" fill="#FFFFFF" opacity="0.16"/>
+    <rect x="38" y="18" width="20" height="22" rx="4" fill="url(#${gid}_body)" opacity="0.96"/>
     <rect x="44" y="18" width="8" height="22" fill="${c.stripe}" opacity="0.9"/>
-    <ellipse cx="104" cy="18" rx="4" ry="3.5" fill="#FEF08A"/><ellipse cx="104" cy="40" rx="4" ry="3.5" fill="#FEF08A"/>
+    <ellipse cx="104" cy="18" rx="4" ry="3.5" fill="#FEF9C3"/><ellipse cx="104" cy="40" rx="4" ry="3.5" fill="#FEF9C3"/>
     <rect x="10" y="14" width="3.5" height="8" rx="1" fill="#FF1E56"/><rect x="10" y="36" width="3.5" height="8" rx="1" fill="#FF1E56"/>
     ${wing}
   </svg>`;
@@ -2035,11 +2092,8 @@ class FireworksCanvas {
   stop() { if (this.raf) { cancelAnimationFrame(this.raf); this.raf = null; } }
 }
 
-function triggerScreenShake(el) {
-  if (!el) return;
-  el.classList.remove('screen-shake');
-  void el.offsetWidth;
-  el.classList.add('screen-shake');
+function triggerScreenShake() {
+  // Đã tắt hiệu ứng rung màn hình để nhìn dễ chịu hơn khi đua
 }
 
 function runGantryCountdown(audio, onGo) {
@@ -2069,7 +2123,6 @@ function runGantryCountdown(audio, onGo) {
       [b1, b2, b3].forEach((b, idx) => {
         b.className = 'g-bulb' + (s.bulbs.includes(idx + 1) ? (s.go ? ' green-on' : ' red-on') : '');
       });
-      if (s.go) triggerScreenShake(ov);
       audio.playCountdownBeep(s.go);
     }, s.delay);
   });
@@ -2298,7 +2351,6 @@ function startHostMode() {
       if (ok) {
         lastBoostId = p.id;
         audio.playTurboRoar(p.streak >= 2 ? 1.2 : 0.9);
-        if (p.streak >= 3) triggerScreenShake(document.getElementById('arenaPage'));
         setTimeout(() => { if (lastBoostId === p.id) lastBoostId = null; }, 700);
       }
       if (Object.keys(p.answers).length >= questions.length) p.finished = true;
@@ -2490,7 +2542,7 @@ function startHostMode() {
       const okW = (pOk / totalQ) * 100;
       const errW = (pErr / totalQ) * 100;
       const progPct = (ansArr.length / totalQ) * 100;
-      const carLeftStyle = `calc(${progPct.toFixed(1)}% - ${Math.round(progPct * 0.84)}px)`;
+      const carLeftStyle = `calc(${progPct.toFixed(1)}% - ${Math.round(progPct * 0.88)}px)`;
       const flame = (p.streak >= 2 || p.finished || lastBoostId === p.id) ? '<div class="nitro-flame"></div>' : '';
       const streakBadge = p.streak >= 2 ? `<span class="nitro-chip">NITRO x${p.streak}</span>` : '';
       const rCls = (rank <= 3 ? ` rank-${rank}` : '') + (lastBoostId === p.id ? ' boost-flash' : '');
@@ -2505,7 +2557,7 @@ function startHostMode() {
         <div class="lane-road">
           <div class="lane-trail-ok" style="width:${okW}%;"></div>
           <div class="lane-trail-err" style="left:${okW}%; width:${errW}%;"></div>
-          <div class="lane-car-wrap" style="left:${carLeftStyle};">${flame}${getCarSvg(p.carId, 68)}</div>
+          <div class="lane-car-wrap" style="left:${carLeftStyle};">${flame}${getCarSvg(p.carId, 72)}</div>
           <div class="lane-finish-flag"></div>
         </div>
         <div class="lane-time">⏱ ${p.totalTime.toFixed(1)}s</div>
@@ -2884,7 +2936,6 @@ function startPhoneMode(params) {
       else if (usedPw === 'star') pts += cfg.starBonus;
       score += pts;
       audio.playCorrect();
-      triggerScreenShake(document.getElementById('pPlayScreen'));
     } else {
       audio.playWrong();
     }
